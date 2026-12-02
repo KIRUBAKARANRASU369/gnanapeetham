@@ -1,0 +1,213 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
+import { SectionHeading } from '@/components/common/SectionHeading';
+import type { TestimonialItem } from '@/types';
+
+interface ParentTestimonialsCarouselProps {
+  testimonials: TestimonialItem[];
+}
+
+function getInitials(name: string): string {
+  const parts = name
+    .replace(/^(Mr\.|Mrs\.|Ms\.|Dr\.|Sri|Smt\.)\s*/i, '')
+    .trim()
+    .split(/\s+/);
+  return parts
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() ?? '')
+    .join('');
+}
+
+export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProps> = ({
+  testimonials,
+}) => {
+  const publishedTestimonials = testimonials.filter((t) => t.isPublished && t.isVerified);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const count = publishedTestimonials.length;
+
+  useEffect(() => {
+    if (activeIndex >= count && count > 0) {
+      setActiveIndex(0);
+    }
+  }, [count, activeIndex]);
+
+  const goNext = useCallback(() => {
+    if (count <= 1) return;
+    setActiveIndex((prev) => (prev + 1) % count);
+  }, [count]);
+
+  const goPrev = useCallback(() => {
+    if (count <= 1) return;
+    setActiveIndex((prev) => (prev - 1 + count) % count);
+  }, [count]);
+
+  useEffect(() => {
+    if (count <= 1 || isPaused) return;
+    const timer = window.setInterval(goNext, 6500);
+    return () => window.clearInterval(timer);
+  }, [count, isPaused, goNext]);
+
+  return (
+    <section className="section-padding bg-ivory">
+      <div className="container-academic">
+        <SectionHeading
+          eyebrow="Community Voices"
+          title="What Parents Say"
+          subtitle="Trusted by parents for a caring environment and meaningful learning."
+          align="center"
+        />
+
+        {count > 0 ? (
+          <div
+            className="relative mx-auto max-w-4xl"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Parent testimonials"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            <div className="overflow-hidden rounded-3xl border border-gold/35 bg-white p-7 shadow-elevated sm:p-10 md:px-14 md:py-12">
+              <AnimatePresence mode="wait">
+                {(() => {
+                  const current = publishedTestimonials[activeIndex] ?? publishedTestimonials[0];
+                  const rating = Math.min(5, Math.max(1, current.rating ?? 5));
+                  const gradeLabel = current.studentGrade
+                    ? `Parent of ${current.studentGrade} student`
+                    : current.relation;
+
+                  return (
+                    <motion.div
+                      key={current.id}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.28, ease: 'easeOut' }}
+                      className="flex flex-col items-center text-center"
+                    >
+                      {/* Profile Photograph */}
+                      <div className="relative mb-5">
+                        {current.photoUrl ? (
+                          <img
+                            src={current.photoUrl}
+                            alt={current.authorName}
+                            className="h-24 w-24 rounded-full border-4 border-gold/50 object-cover object-top shadow-md"
+                          />
+                        ) : (
+                          <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-gold/50 bg-navy font-serif text-2xl font-bold text-gold-200 shadow-md">
+                            {getInitials(current.authorName)}
+                          </div>
+                        )}
+                        <span
+                          className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-gold text-navy-900 shadow-sm"
+                          aria-hidden="true"
+                        >
+                          <Quote className="h-3.5 w-3.5" />
+                        </span>
+                      </div>
+
+                      {/* Five-Star Rating */}
+                      <div
+                        className="mb-4 flex items-center gap-1"
+                        aria-label={`${rating} out of 5 stars`}
+                      >
+                        {[1, 2, 3, 4, 5].map((starIdx) => (
+                          <Star
+                            key={starIdx}
+                            className={`h-4 w-4 ${
+                              starIdx <= rating
+                                ? 'fill-gold text-gold'
+                                : 'fill-navy/10 text-navy/20'
+                            }`}
+                          />
+                        ))}
+                      </div>
+
+                      {/* Quote */}
+                      <blockquote className="max-w-2xl font-serif text-lg italic leading-relaxed text-navy sm:text-xl">
+                        “{current.content}”
+                      </blockquote>
+
+                      {/* Parent Name & Grade */}
+                      <div className="mt-6 border-t border-gold/25 pt-4">
+                        <p className="font-serif text-lg font-semibold text-navy">
+                          {current.authorName}
+                        </p>
+                        {gradeLabel && (
+                          <p className="mt-0.5 font-heading text-xs font-semibold uppercase tracking-wider text-gold-700">
+                            {gradeLabel}
+                          </p>
+                        )}
+                      </div>
+                    </motion.div>
+                  );
+                })()}
+              </AnimatePresence>
+            </div>
+
+            {/* Previous / Next Navigation Arrows */}
+            {count > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  aria-label="Previous testimonial"
+                  className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold/40 bg-white text-navy shadow-card transition hover:border-gold hover:bg-navy hover:text-gold sm:-left-5 sm:h-11 sm:w-11"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  aria-label="Next testimonial"
+                  className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold/40 bg-white text-navy shadow-card transition hover:border-gold hover:bg-navy hover:text-gold sm:-right-5 sm:h-11 sm:w-11"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+
+            {/* Carousel Pagination Indicators */}
+            {count > 1 && (
+              <div
+                className="mt-6 flex items-center justify-center gap-2"
+                role="tablist"
+                aria-label="Select parent testimonial"
+              >
+                {publishedTestimonials.map((item, idx) => {
+                  const isActive = idx === activeIndex;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`Show testimonial ${idx + 1} by ${item.authorName}`}
+                      onClick={() => setActiveIndex(idx)}
+                      className={`h-2.5 rounded-full transition-all duration-300 ${
+                        isActive ? 'w-8 bg-gold' : 'w-2.5 bg-navy/25 hover:bg-navy/50'
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="card-academic mx-auto max-w-3xl border-dashed border-navy/20 bg-white p-8 text-center">
+            <Quote className="mx-auto h-7 w-7 text-gold" />
+            <h3 className="mt-3 font-serif text-xl font-semibold text-navy">
+              Verified Parent Reflections Coming Soon
+            </h3>
+            <p className="mt-2 text-sm text-charcoal-500">
+              In keeping with our commitment to authenticity, only verified testimonials submitted
+              by enrolled families and approved via the School Administration CMS are published here.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};

@@ -1,15 +1,28 @@
 
 #!/bin/bash
 
-echo "Starting deployment..."
+# Stop execution if any command fails
+set -e
 
-# Stage all changes
+echo "🚀 Starting Gnanapeetham deployment..."
+
+# Step 1: Build React application
+echo "📦 Building project..."
+npm run build
+
+# Step 2: Stage all changes
+echo "📝 Staging changes..."
 git add .
 
-# Commit changes
-git commit -m "Auto update: $(date '+%Y-%m-%d %H:%M:%S')"
+# Step 3: Commit changes
+echo "💾 Committing changes..."
+git commit -m "Deploy Gnanapeetham frontend" || {
+    echo "No new changes to commit."
+}
 
-# Push to GitHub
+# Step 4: Push to GitHub
+echo "⬆️ Pushing to GitHub..."
 git push origin main
 
-echo "Changes pushed successfully!"
+echo "✅ Gnanapeetham deployment completed!"
+echo "🌐 https://kirubakaranrasu369.github.io/gnanapeetham/"

@@ -1,0 +1,51 @@
+import {
+  BarChart3,
+  BookOpen,
+  Building2,
+  Calendar,
+  ClipboardCheck,
+  FileSpreadsheet,
+  FileText,
+  GraduationCap,
+  Image as ImageIcon,
+  IndianRupee,
+  LayoutDashboard,
+  Megaphone,
+  Newspaper,
+  Settings,
+  ShieldCheck,
+  UserCheck,
+  Users,
+  Globe,
+} from 'lucide-react';
+import type { SidebarNavItem } from '@/components/layout/Sidebar';
+
+export const ADMIN_NAV_ITEMS: SidebarNavItem[] = [
+  { label: 'Overview', to: '/admin', icon: <LayoutDashboard className="h-4 w-4" />, end: true },
+  { label: 'Students', to: '/admin/students', icon: <GraduationCap className="h-4 w-4" /> },
+  { label: 'Teachers', to: '/admin/teachers', icon: <Users className="h-4 w-4" /> },
+  { label: 'Parents', to: '/admin/parents', icon: <UserCheck className="h-4 w-4" /> },
+  { label: 'Classes & Subjects', to: '/admin/academics', icon: <BookOpen className="h-4 w-4" /> },
+  { label: 'Attendance', to: '/admin/attendance', icon: <ClipboardCheck className="h-4 w-4" /> },
+  { label: 'Exams & Timetable', to: '/admin/exams', icon: <Calendar className="h-4 w-4" /> },
+  { label: 'Admissions', to: '/admin/admissions', icon: <FileSpreadsheet className="h-4 w-4" /> },
+  { label: 'Fees & Finance', to: '/admin/fees', icon: <IndianRupee className="h-4 w-4" /> },
+  { label: 'Website CMS', to: '/admin/cms', icon: <Globe className="h-4 w-4" /> },
+  { label: 'Ticker Announcements', to: '/admin/announcements', icon: <Megaphone className="h-4 w-4" /> },
+  { label: 'Gallery Manager', to: '/admin/gallery', icon: <ImageIcon className="h-4 w-4" /> },
+  { label: 'News & Events', to: '/admin/news-events', icon: <Newspaper className="h-4 w-4" /> },
+  { label: 'Circulars', to: '/admin/circulars', icon: <FileText className="h-4 w-4" /> },
+  { label: 'Users & Roles', to: '/admin/users', icon: <ShieldCheck className="h-4 w-4" /> },
+  { label: 'Reports & Analytics', to: '/admin/reports', icon: <BarChart3 className="h-4 w-4" /> },
+  { label: 'School Settings', to: '/admin/settings', icon: <Settings className="h-4 w-4" /> },
+];
+
+export const PRINCIPAL_NAV_ITEMS: SidebarNavItem[] = [
+  { label: 'Executive Overview', to: '/principal', icon: <LayoutDashboard className="h-4 w-4" />, end: true },
+  { label: 'Students Directory', to: '/principal/students', icon: <GraduationCap className="h-4 w-4" /> },
+  { label: 'Faculty Overview', to: '/principal/teachers', icon: <Users className="h-4 w-4" /> },
+  { label: 'Academic Oversight', to: '/principal/academics', icon: <Building2 className="h-4 w-4" /> },
+  { label: 'Admissions Pipeline', to: '/principal/admissions', icon: <FileSpreadsheet className="h-4 w-4" /> },
+  { label: 'Circulars & Notices', to: '/principal/circulars', icon: <FileText className="h-4 w-4" /> },
+  { label: 'Reports & Analytics', to: '/principal/reports', icon: <BarChart3 className="h-4 w-4" /> },
+];

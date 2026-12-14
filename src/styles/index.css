@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #343a40;
+    background-color: #f8f5ed;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  button,
+  nav,
+  .font-ui {
+    font-family: 'Montserrat', system-ui, sans-serif;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #c5a15a;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-academic {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .card-academic {
+    @apply rounded-xl border border-navy/10 bg-white shadow-card transition-all duration-300;
+  }
+
+  .card-academic-hover {
+    @apply card-academic hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-elevated;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-navy px-6 py-3 font-heading text-sm font-semibold tracking-wide text-white transition-all duration-200 hover:bg-navy-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3 font-heading text-sm font-semibold tracking-wide text-navy-900 transition-all duration-200 hover:bg-gold-600 hover:text-white active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-navy/30 bg-transparent px-6 py-3 font-heading text-sm font-semibold tracking-wide text-navy transition-all duration-200 hover:border-navy hover:bg-navy hover:text-white disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/50 bg-white/10 px-6 py-3 font-heading text-sm font-semibold tracking-wide text-white backdrop-blur-sm transition-all duration-200 hover:border-gold hover:bg-gold hover:text-navy-900;
+  }
+
+  .input-academic {
+    @apply w-full rounded-md border border-navy/20 bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-400 transition-colors focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold/30;
+  }
+
+  .label-academic {
+    @apply mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-navy;
+  }
+
+  .badge-gold {
+    @apply inline-flex items-center rounded-full border border-gold/40 bg-gold-50 px-3 py-0.5 font-heading text-xs font-semibold uppercase tracking-wider text-gold-700;
+  }
+
+  .badge-navy {
+    @apply inline-flex items-center rounded-full bg-navy-50 px-3 py-0.5 font-heading text-xs font-semibold text-navy;
+  }
+
+  .badge-forest {
+    @apply inline-flex items-center rounded-full bg-forest-50 px-3 py-0.5 font-heading text-xs font-semibold text-forest;
+  }
+}
+
+@layer utilities {
+  .scrollbar-transparent {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-transparent::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    background: transparent;
+  }
+
+  @keyframes srkm-ticker-marquee {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .animate-srkm-ticker {
+    animation: srkm-ticker-marquee 28s linear infinite;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-srkm-ticker {
+      animation: none;
+    }
+  }
+}

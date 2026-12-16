@@ -2,7 +2,18 @@ export type UserRole =
   | 'SUPER_ADMIN'
   | 'SCHOOL_ADMIN'
   | 'PRINCIPAL'
+  | 'VICE_PRINCIPAL'
   | 'TEACHER'
+  | 'ACCOUNTANT'
+  | 'OFFICE_STAFF'
+  | 'ADMINISTRATIVE_STAFF'
+  | 'SECURITY_STAFF'
+  | 'TRANSPORT_STAFF'
+  | 'LIBRARY_STAFF'
+  | 'LABORATORY_STAFF'
+  | 'MAINTENANCE_STAFF'
+  | 'HOUSEKEEPING_STAFF'
+  | 'OTHER_SUPPORT_STAFF'
   | 'STUDENT'
   | 'PARENT'
   | 'GUEST';
@@ -136,6 +147,7 @@ export interface NewsItem {
   publishedAt: string;
   isPinned?: boolean;
   isPublished: boolean;
+  imageUrl?: string;
   attachmentUrl?: string;
 }
 
@@ -160,6 +172,7 @@ export interface CircularItem {
   publishedAt: string;
   summary: string;
   documentUrl?: string;
+  isPublished?: boolean;
 }
 
 export interface GalleryAlbum {
@@ -180,6 +193,8 @@ export interface GalleryPhoto {
   imageUrl: string;
   caption: string;
   takenAt: string;
+  isVisible?: boolean;
+  sortOrder?: number;
 }
 
 export interface GalleryVideo {
@@ -191,6 +206,8 @@ export interface GalleryVideo {
   videoUrl: string;
   description: string;
   publishedAt: string;
+  isVisible?: boolean;
+  sortOrder?: number;
 }
 
 export interface TestimonialItem {
@@ -238,10 +255,168 @@ export interface SeoMetadata {
   keywords: string;
 }
 
+export interface PageBannerConfig {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+}
+
+export type PublicPageKey =
+  | 'home'
+  | 'about'
+  | 'academics'
+  | 'admissions'
+  | 'facilities'
+  | 'campus-life'
+  | 'gallery'
+  | 'news-events'
+  | 'contact';
+
+export interface SiteConfig {
+  schoolName: string;
+  shortTitle: string;
+  subtitle: string;
+  motto: string;
+  footerQuote: string;
+  copyrightText: string;
+  logoUrl: string;
+  academicYear: string;
+  contact: SchoolContactInfo;
+  pageBanners: Record<Exclude<PublicPageKey, 'home'>, PageBannerConfig>;
+  seo: SeoMetadata[];
+}
+
+export type CmsIconKey =
+  | 'puzzle'
+  | 'book-open'
+  | 'calculator'
+  | 'palette'
+  | 'heart-handshake'
+  | 'languages'
+  | 'compass'
+  | 'sparkles'
+  | 'users'
+  | 'flask-conical'
+  | 'trophy'
+  | 'sun'
+  | 'music'
+  | 'award';
+
+export interface AcademicProgramFeature {
+  title: string;
+  detail: string;
+  iconKey: CmsIconKey;
+}
+
+export interface AcademicProgramPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface AcademicProgramItem {
+  id: string;
+  tabLabel: string;
+  stageTitle: string;
+  ageGroup: string;
+  nepStage: string;
+  description: string;
+  features: AcademicProgramFeature[];
+  activities: string[];
+  photos: AcademicProgramPhoto[];
+}
+
+export interface AcademicProgramsSectionConfig {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  programs: AcademicProgramItem[];
+}
+
+export interface AboutPageConfig {
+  profileSectionEyebrow: string;
+  profileSectionTitle: string;
+  institutionalHistoryTitle: string;
+  institutionalHistoryBody: string;
+  philosophyEyebrow: string;
+  philosophyTitle: string;
+  philosophySubtitle: string;
+  governanceTitle: string;
+  governanceDescription: string;
+  governingTrustLabel: string;
+  governingTrustName: string;
+}
+
+export interface AcademicsPageConfig {
+  philosophyEyebrow: string;
+  philosophyTitle: string;
+  philosophyBody: string;
+  confirmationNotice: string;
+  methodologiesTitle: string;
+  methodologies: string[];
+  wingsEyebrow: string;
+  wingsTitle: string;
+  examSystemTitle: string;
+  examSystemBody: string;
+  calendarTitle: string;
+  calendarBody: string;
+  resourcesTitle: string;
+  resourcesBody: string;
+}
+
+export interface AdmissionStepItem {
+  id: string;
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface AdmissionsPageConfig {
+  procedureEyebrow: string;
+  procedureTitle: string;
+  procedureSubtitle: string;
+  steps: AdmissionStepItem[];
+  eligibilityTitle: string;
+  eligibilityBody: string;
+  requiredDocumentsTitle: string;
+  requiredDocuments: string[];
+  feeInfoTitle: string;
+  feeInfoBody: string;
+}
+
+export interface CampusLifePillarItem {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  iconKey: CmsIconKey;
+}
+
+export interface CampusLifePageConfig {
+  dailyRhythmEyebrow: string;
+  dailyRhythmTitle: string;
+  dailyRhythmBody: string;
+  dailyRhythmImages: { src: string; alt: string }[];
+  pillarsEyebrow: string;
+  pillarsTitle: string;
+  pillars: CampusLifePillarItem[];
+}
+
+export interface PagesContentConfig {
+  aboutPage: AboutPageConfig;
+  academicsPage: AcademicsPageConfig;
+  admissionsPage: AdmissionsPageConfig;
+  campusLifePage: CampusLifePageConfig;
+  faqs: FaqItem[];
+  documents: ApprovedDocument[];
+}
+
 export interface CmsHomeContent {
   hero: HeroBannerConfig;
   welcomeTitle: string;
   welcomeBody: string[];
+  aboutCardBadge?: string;
+  aboutCardTitle?: string;
   aboutSummary: string;
   vision: string;
   mission: string[];
@@ -275,9 +450,20 @@ export interface AdmissionEnquiryPayload {
 export interface AdmissionEnquiryRecord extends AdmissionEnquiryPayload {
   id: string;
   referenceNumber: string;
-  status: 'NEW' | 'UNDER_REVIEW' | 'INTERACTION_SCHEDULED' | 'APPROVED' | 'ARCHIVED';
+  status:
+    | 'NEW'
+    | 'UNDER_REVIEW'
+    | 'INTERACTION_SCHEDULED'
+    | 'APPROVED'
+    | 'REJECTED'
+    | 'ENROLLED'
+    | 'ARCHIVED';
   submittedAt: string;
   remarks?: string;
+  interactionDate?: string;
+  interactionTime?: string;
+  interactionNotes?: string;
+  enrolledStudentId?: string;
 }
 
 export interface ContactEnquiryPayload {
@@ -298,6 +484,8 @@ export interface StudentRecord {
   id: string;
   admissionNo: string;
   fullName: string;
+  academicYear?: string;
+  admissionDate?: string;
   classSectionId: string;
   className: string;
   sectionName: string;
@@ -305,10 +493,16 @@ export interface StudentRecord {
   parentId: string;
   parentName: string;
   parentPhone: string;
+  parentEmail?: string;
+  guardianRelation?: string;
+  emergencyContact?: string;
   gender: 'Male' | 'Female' | 'Other';
   dateOfBirth: string;
+  bloodGroup?: string;
+  address?: string;
+  previousSchool?: string;
   attendancePercentage: number;
-  status: 'ACTIVE' | 'INACTIVE';
+  status: 'ACTIVE' | 'INACTIVE' | 'ALUMNI';
 }
 
 export interface TeacherRecord {
@@ -318,10 +512,15 @@ export interface TeacherRecord {
   email: string;
   phone: string;
   department: string;
+  designation?: string;
   qualification: string;
+  experienceYears?: number;
+  joiningDate?: string;
+  employmentType?: 'FULL_TIME' | 'PART_TIME' | 'VISITING';
+  address?: string;
   assignedClasses: string[];
   subjects: string[];
-  status: 'ACTIVE' | 'ON_LEAVE';
+  status: 'ACTIVE' | 'ON_LEAVE' | 'INACTIVE';
 }
 
 export interface ParentRecord {
@@ -329,7 +528,13 @@ export interface ParentRecord {
   fullName: string;
   email: string;
   phone: string;
+  alternatePhone?: string;
+  relationship?: string;
   occupation: string;
+  address?: string;
+  emergencyContactName?: string;
+  emergencyContactPhone?: string;
+  emergencyContactRelation?: string;
   linkedStudents: { id: string; fullName: string; className: string }[];
 }
 
@@ -337,6 +542,7 @@ export interface ClassSectionRecord {
   id: string;
   className: string;
   sectionName: string;
+  academicYear?: string;
   classTeacherId: string;
   classTeacherName: string;
   roomNumber: string;
@@ -353,15 +559,31 @@ export interface SubjectRecord {
   creditsOrPeriods: number;
 }
 
+export interface ClassSubjectAssignment {
+  id: string;
+  classSectionId: string;
+  className: string;
+  subjectId: string;
+  subjectCode: string;
+  subjectName: string;
+  teacherId: string;
+  teacherName: string;
+  periodsPerWeek: number;
+}
+
 export interface AttendanceRecord {
   id: string;
   date: string;
+  academicYear?: string;
   studentId: string;
   studentName: string;
   classSectionId: string;
   className: string;
-  status: 'PRESENT' | 'ABSENT' | 'LATE' | 'EXCUSED';
+  status: 'PRESENT' | 'ABSENT' | 'LATE' | 'HALF_DAY' | 'EXCUSED';
+  checkInTime?: string;
+  checkOutTime?: string;
   markedBy: string;
+  remarks?: string;
 }
 
 export interface HomeworkRecord {
@@ -412,6 +634,36 @@ export interface TimetableEntry {
   teacherName: string;
   className: string;
   room: string;
+  isBreak?: boolean;
+  breakLabel?: string;
+}
+
+export interface FeePaymentHistoryRecord {
+  id: string;
+  amount: number;
+  paidDate: string;
+  method: string;
+  referenceNo: string;
+  recordedBy: string;
+}
+
+export interface FeeCategoryRecord {
+  id: string;
+  name: string;
+  code: string;
+  description: string;
+  isMandatory: boolean;
+}
+
+export interface FeeStructureRecord {
+  id: string;
+  academicYear: string;
+  className: string;
+  categoryId: string;
+  categoryName: string;
+  amount: number;
+  frequency: 'ANNUAL' | 'TERM' | 'MONTHLY' | 'ONE_TIME';
+  dueDate: string;
 }
 
 export interface FeeInvoiceRecord {
@@ -421,10 +673,17 @@ export interface FeeInvoiceRecord {
   studentName: string;
   className: string;
   termLabel: string;
+  categoryId?: string;
+  categoryName?: string;
+  academicYear?: string;
   amountDue: number;
   amountPaid: number;
   dueDate: string;
   paidDate?: string;
+  paymentMethod?: string;
+  transactionRef?: string;
+  remarks?: string;
+  paymentHistory?: FeePaymentHistoryRecord[];
   status: 'PAID' | 'PENDING' | 'PARTIAL' | 'OVERDUE';
 }
 

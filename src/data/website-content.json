@@ -1,0 +1,1919 @@
+{
+  "menu": {
+    "home": {
+      "isVisible": true,
+      "title": "HOME",
+      "path": "/",
+      "order": 1,
+      "seo": {
+        "title": "Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) | Education for Excellence. Values for Life.",
+        "description": "Holistic value-based CBSE education inspired by the ideals of Sri Ramakrishna, Maa Sarada Devi, and Swami Vivekananda.",
+        "keywords": "Ramakrishna Mission Vivekananda Jnanapeetham, CBSE School, Holistic Education, Value Education"
+      },
+      "branding": {
+        "isVisible": true,
+        "schoolName": "Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)",
+        "shortTitle": "Ramakrishna Mission",
+        "subtitle": "Vivekananda Jnanapeetham (CBSE)",
+        "motto": "Education for Excellence. Values for Life.",
+        "logoUrl": {
+          "src": "/images/school-logo.png",
+          "alt": "Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) Emblem",
+          "showing": true,
+          "isBlur": false,
+          "isImageTag": false,
+          "imageTagText": "",
+          "isClickable": false,
+          "link": "",
+          "imageTagPosition": "center"
+        },
+        "academicYear": "2026-2027",
+        "affiliationLabel": "Proposed CBSE Curriculum Institution (Official Affiliation Code Pending Confirmation)",
+        "footerQuote": "“Education is the manifestation of the perfection already in man.” — Swami Vivekananda",
+        "copyrightText": "Ramakrishna Mission Vivekananda Jnanapeetham (CBSE). All rights reserved.",
+        "utilityAdmissionCta": {
+          "isVisible": true,
+          "label": "Admissions Enquiry",
+          "path": "/admissions"
+        },
+        "mobileAdmissionCta": {
+          "isVisible": true,
+          "label": "Admissions Enquiry",
+          "path": "/admissions"
+        },
+        "footerSections": {
+          "followUsTitle": "Follow Us",
+          "quickLinksTitle": "Quick Links",
+          "communityTitle": "Community",
+          "officeTitle": "Campus Office"
+        },
+        "socialLinks": {
+          "facebook": {
+            "isVisible": true,
+            "isClickable": true,
+            "url": "",
+            "label": "Facebook"
+          },
+          "instagram": {
+            "isVisible": true,
+            "isClickable": true,
+            "url": "https://www.instagram.com/rkmvjp.cbse",
+            "label": "Instagram"
+          },
+          "youtube": {
+            "isVisible": true,
+            "isClickable": true,
+            "url": "",
+            "label": "YouTube"
+          },
+          "linkedin": {
+            "isVisible": true,
+            "isClickable": true,
+            "url": "",
+            "label": "LinkedIn"
+          },
+          "whatsapp": {
+            "isVisible": true,
+            "isClickable": true,
+            "url": "",
+            "label": "WhatsApp"
+          },
+          "x": {
+            "isVisible": true,
+            "isClickable": true,
+            "url": "",
+            "label": "X/Twitter"
+          }
+        }
+      },
+      "announcements": {
+        "isVisible": true,
+        "badgeLabel": "Announcements",
+        "mobileBadgeLabel": "Notice",
+        "items": [
+          {
+            "id": "ann-1",
+            "isVisible": true,
+            "title": "Admissions Open for Academic Session 2027–28",
+            "description": "Online admission enquiries and campus orientation appointments are open for Foundational, Preparatory & Middle stages.",
+            "link": "/admissions",
+            "publish_date": "2026-11-28",
+            "expiry_date": "2027-02-28",
+            "status": "published",
+            "is_active": true,
+            "created_at": "2026-11-28T06:00:00.000Z"
+          },
+          {
+            "id": "ann-2",
+            "isVisible": false,
+            "title": "Annual Science & Inquiry Exhibition — \"Pragya\"",
+            "description": "Parents and well-wishers are cordially invited to view student working models at the Science Block Courtyard.",
+            "link": "/news-events",
+            "publish_date": "2026-12-01",
+            "expiry_date": "2027-01-10",
+            "status": "published",
+            "is_active": true,
+            "created_at": "2026-12-01T06:00:00.000Z"
+          },
+          {
+            "id": "ann-3",
+            "isVisible": false,
+            "title": "National Youth Day & Swami Vivekananda Jayanti Observance",
+            "description": "Scheduled cultural & elocution programme registrations open for Classes IV–VIII.",
+            "link": "/campus-life",
+            "publish_date": "2026-12-15",
+            "expiry_date": "2027-01-15",
+            "status": "scheduled",
+            "is_active": true,
+            "created_at": "2026-12-01T06:00:00.000Z"
+          },
+          {
+            "id": "ann-4",
+            "isVisible": false,
+            "title": "Library Reading Week Book Fair Concluded",
+            "description": "Thank you to all students and parents who visited the Central Library book display.",
+            "link": "/gallery",
+            "publish_date": "2026-11-01",
+            "expiry_date": "2026-11-25",
+            "status": "published",
+            "is_active": true,
+            "created_at": "2026-11-01T06:00:00.000Z"
+          }
+        ]
+      },
+      "hero": {
+        "isVisible": true,
+        "badgeVisible": true,
+        "badgeText": "Inspired by Ramakrishna Mission Educational Ideals",
+        "heading": "Education for Excellence. Values for Life.",
+        "subheading": "Developing knowledge, character and confidence through holistic education inspired by the ideals of Sri Ramakrishna, Maa Sarada Devi and Swami Vivekananda.",
+        "primaryCta": {
+          "isVisible": true,
+          "label": "Explore Our School",
+          "path": "/about"
+        },
+        "secondaryCta": {
+          "isVisible": true,
+          "label": "Admissions Enquiry",
+          "path": "/admissions"
+        },
+        "primaryCtaLabel": "Explore Our School",
+        "primaryCtaPath": "/about",
+        "secondaryCtaLabel": "Admissions Enquiry",
+        "secondaryCtaPath": "/admissions",
+        "imageUrl": {
+          "src": "/images/hero-campus.jpg",
+          "alt": "Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) Campus view 1",
+          "showing": true,
+          "isBlur": false,
+          "isImageTag": false,
+          "imageTagText": "",
+          "isClickable": false,
+          "link": "",
+          "imageTagPosition": "center"
+        },
+        "slides": [
+          {
+            "src": "/images/hero-campus.jpg",
+            "alt": "Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) Campus view 1",
+            "showing": true,
+            "isBlur": false,
+            "isImageTag": false,
+            "imageTagText": "",
+            "isClickable": false,
+            "link": "",
+            "imageTagPosition": "center"
+          }
+        ]
+      },
+      "about": {
+        "isVisible": true,
+        "eyebrow": "Welcome to Our Campus",
+        "welcomeTitle": "A Sanctuary of Man-Making & Character-Building Education",
+        "welcomeBody": [
+          "Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) is envisioned as a calm, disciplined, and intellectually vibrant learning community rooted in India’s timeless spiritual and ethical heritage while embracing contemporary pedagogical excellence.",
+          "Guided by Swami Vivekananda’s ideal that education is the manifestation of the perfection already in man, our institution nurtures clarity of thought, scientific temper, reverence for culture, and selfless service to society."
+        ],
+        "primaryCta": {
+          "isVisible": true,
+          "label": "Our Heritage & Philosophy",
+          "path": "/about"
+        },
+        "secondaryCta": {
+          "isVisible": true,
+          "label": "Academic Overview",
+          "path": "/academics"
+        },
+        "summaryCard": {
+          "isVisible": true,
+          "aboutCardBadge": "About the Institution",
+          "aboutCardTitle": "Rooted in Values, Prepared for the Future",
+          "aboutSummary": "Designed for foundational, preparatory, middle, and secondary learning in alignment with the National Education Policy (NEP) and CBSE framework, the school integrates academic rigour with daily reflection, yoga, arts, and community stewardship."
+        }
+      },
+      "principalMessage": {
+        "isVisible": false,
+        "eyebrow": "From the Principal’s Desk",
+        "title": "Principal’s Message",
+        "name": "Principal’s Office (Configurable via CMS)",
+        "designation": "Principal, Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)",
+        "quote": "“Education is not the amount of information that is put into your brain and runs riot there, undigested, all your life. We must have life-building, man-making, character-making assimilation of ideas.” — Swami Vivekananda",
+        "messageParagraphs": [
+          "Dear Parents, Students, and Well-Wishers, it is a privilege to welcome you to Ramakrishna Mission Vivekananda Jnanapeetham (CBSE). True schooling shapes not merely the intellect for examinations, but the heart and will for a purposeful life.",
+          "Our endeavour is to create an atmosphere of quiet dignity, intellectual curiosity, and affectionate guidance where every child discovers their innate strengths. Alongside strong academic foundations, we place enduring emphasis on concentration, physical vitality, respectful conduct, and service to the community.",
+          "This message and leadership profile can be updated directly by the School Administration through the Website CMS."
+        ]
+      },
+      "visionMission": {
+        "isVisible": true,
+        "eyebrow": "Institutional Direction",
+        "title": "Vision & Mission",
+        "visionCard": {
+          "isVisible": true,
+          "title": "Our Vision",
+          "vision": "To awaken intellectual excellence, moral courage, and compassionate citizenship in every learner through value-based, holistic education."
+        },
+        "missionCard": {
+          "isVisible": true,
+          "title": "Our Mission",
+          "mission": [
+            "Foster conceptual mastery, critical inquiry, and lifelong curiosity across languages, sciences, mathematics, and humanities.",
+            "Cultivate self-discipline, truthfulness, empathy, and respect for all traditions through daily value education and service.",
+            "Provide a safe, serene, and technology-enabled campus where teachers act as mentors and role models.",
+            "Partner transparently with parents to support each child’s balanced physical, mental, and ethical growth."
+          ]
+        }
+      },
+      "inspirations": {
+        "isVisible": true,
+        "eyebrow": "Spiritual & Ethical Heritage",
+        "title": "Our Inspiration",
+        "subtitle": "The timeless ideals of Sri Ramakrishna, Holy Mother Sri Sarada Devi, and Swami Vivekananda illuminate every aspect of school life.",
+        "items": [
+          {
+            "id": "insp-1",
+            "isVisible": true,
+            "name": "Sri Ramakrishna Paramahamsa",
+            "epithet": "Harmony of Religions & Purity of Heart",
+            "quote": "“As many faiths, so many paths.”",
+            "description": "His universal spiritual vision teaches our students reverence for truth, simplicity, and deep respect for every human being.",
+            "imageUrl": {
+              "src": "/images/sri-ramakrishna.jpg",
+              "alt": "Sri Ramakrishna Paramahamsa",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            }
+          },
+          {
+            "id": "insp-2",
+            "isVisible": true,
+            "name": "Holy Mother Sri Sarada Devi",
+            "epithet": "Unconditional Compassion & Quiet Strength",
+            "quote": "“If you want peace of mind, do not find fault with others. Learn to make the whole world your own.”",
+            "description": "Her life embodies patience, motherly care, and serene resilience—guiding our school’s nurturing pastoral environment.",
+            "imageUrl": {
+              "src": "/images/sri-sarada-devi.jpg",
+              "alt": "Holy Mother Sri Sarada Devi",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            }
+          },
+          {
+            "id": "insp-3",
+            "isVisible": true,
+            "name": "Swami Vivekananda",
+            "epithet": "Man-Making Education & Fearless Service",
+            "quote": "“Arise, awake, and stop not till the goal is reached.”",
+            "description": "His clarion call for strength, scientific spirit, and character-building forms the core educational philosophy of our campus.",
+            "imageUrl": {
+              "src": "/images/swami-vivekananda.jpg",
+              "alt": "Swami Vivekananda",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            }
+          }
+        ]
+      },
+      "academicPrograms": {
+        "isVisible": true,
+        "ctaLabel": "Explore Full CBSE Curriculum",
+        "ctaPath": "/academics"
+      },
+      "academicExcellence": {
+        "isVisible": false,
+        "eyebrow": "CBSE Educational Pathway",
+        "title": "Academic Excellence",
+        "subtitle": "Structured learning stages aligned with NCERT & CBSE pedagogy. Confirmed grade intake is published per official school circulars.",
+        "cta": {
+          "isVisible": true,
+          "label": "Explore Curriculum",
+          "path": "/academics"
+        }
+      },
+      "whyChooseUs": {
+        "isVisible": true,
+        "eyebrow": "Distinctive Strengths",
+        "title": "Why Choose Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)?",
+        "items": [
+          {
+            "isVisible": true,
+            "title": "Character-Centred Pedagogy",
+            "description": "Value education and mindfulness are woven naturally into daily assemblies, classroom dialogue, and mentorship."
+          },
+          {
+            "isVisible": true,
+            "title": "Balanced Academic Rigour",
+            "description": "Structured, concept-driven instruction aligned with NCERT & CBSE curricular expectations as confirmed by school leadership."
+          },
+          {
+            "isVisible": true,
+            "title": "Dedicated & Caring Faculty",
+            "description": "Educators selected for subject mastery, pedagogical empathy, and commitment to student well-being."
+          },
+          {
+            "isVisible": true,
+            "title": "Serene & Purpose-Built Campus",
+            "description": "Thoughtfully planned classrooms, laboratories, library, and open spaces designed for focused, joyful learning."
+          }
+        ]
+      },
+      "facilities": {
+        "isVisible": false,
+        "eyebrow": "Learning Environment",
+        "title": "Facilities & Infrastructure",
+        "subtitle": "Purpose-built spaces verified and maintained by school administration.",
+        "cta": {
+          "isVisible": true,
+          "label": "View All Facilities",
+          "path": "/facilities"
+        },
+        "maxItems": 4
+      },
+      "achievementsAndCoCurricular": {
+        "isVisible": false,
+        "achievements": {
+          "isVisible": true,
+          "eyebrow": "Honours & Milestones",
+          "title": "Student Achievements",
+          "policyTitle": "Academic Council Verification Policy",
+          "achievementsNote": "Verified student honours, Olympiad distinctions, and CBSE board milestones will be published here strictly after official confirmation by the School Academic Council.",
+          "items": []
+        },
+        "coCurricular": {
+          "isVisible": true,
+          "eyebrow": "Holistic Development",
+          "title": "Co-Curricular Activities",
+          "subtitle": "Balanced formation of body, mind, and social conscience.",
+          "cta": {
+            "isVisible": true,
+            "label": "Explore Campus Life",
+            "path": "/campus-life"
+          },
+          "items": [
+            {
+              "isVisible": true,
+              "title": "Yoga & Morning Meditation",
+              "category": "Wellness & Mindfulness",
+              "description": "Daily guided breathing, yogasanas, and quiet reflection to cultivate concentration and calmness."
+            },
+            {
+              "isVisible": true,
+              "title": "Classical Music, Arts & Crafts",
+              "category": "Cultural Heritage",
+              "description": "Structured exposure to Indian classical music, theatre, drawing, and traditional visual arts."
+            },
+            {
+              "isVisible": true,
+              "title": "Sports & Physical Education",
+              "category": "Athletics",
+              "description": "Team games, athletics, and structured physical training fostering teamwork and sportsmanship."
+            },
+            {
+              "isVisible": true,
+              "title": "Seva & Eco-Stewardship Clubs",
+              "category": "Community Service",
+              "description": "Campus gardening, cleanliness drives, and age-appropriate community outreach initiatives."
+            }
+          ]
+        }
+      },
+      "news": {
+        "isVisible": true,
+        "eyebrow": "Official Updates",
+        "title": "Latest News & Announcements",
+        "cta": {
+          "isVisible": true,
+          "label": "All Notices & Circulars",
+          "path": "/news-events"
+        },
+        "maxItems": 3
+      },
+      "events": {
+        "isVisible": false,
+        "eyebrow": "Calendar & Observances",
+        "title": "Events & Celebrations",
+        "cta": {
+          "isVisible": true,
+          "label": "Full Events Calendar",
+          "path": "/news-events"
+        },
+        "maxItems": 3
+      },
+      "gallery": {
+        "isVisible": false,
+        "photoSection": {
+          "isVisible": true,
+          "eyebrow": "Campus Glimpses",
+          "title": "Photo Gallery",
+          "cta": {
+            "isVisible": true,
+            "label": "Open Full Gallery",
+            "path": "/gallery"
+          },
+          "maxItems": 3
+        },
+        "videoSection": {
+          "isVisible": true,
+          "eyebrow": "Audio-Visual Archives",
+          "title": "Video Gallery",
+          "maxItems": 2
+        }
+      },
+      "admissionsEnquiry": {
+        "isVisible": true,
+        "eyebrow": "Join Our Community",
+        "title": "Admissions Enquiry",
+        "admissionBannerNote": "Admissions enquiry for the upcoming academic session is open. Exact grade availability, fee structure, and interaction dates are governed by official school circulars.",
+        "highlights": [
+          "Transparent admission procedure guided by official school circulars and CBSE guidelines.",
+          "Personalised campus orientation and parent-school interaction prior to enrolment."
+        ],
+        "cta": {
+          "isVisible": true,
+          "label": "View Full Admissions Guide",
+          "path": "/admissions"
+        },
+        "form": {
+          "isVisible": true
+        }
+      },
+      "testimonials": {
+        "isVisible": false,
+        "eyebrow": "Community Voices",
+        "title": "What Parents Say",
+        "subtitle": "Trusted by parents for a caring environment and meaningful learning.",
+        "emptyTitle": "Verified Parent Reflections Coming Soon",
+        "emptyDescription": "In keeping with our commitment to authenticity, only verified testimonials submitted by enrolled families and approved via the School Administration CMS are published here.",
+        "items": [
+          {
+            "id": "test-1",
+            "authorName": "Mrs. S. Lakshmi",
+            "relation": "Parent of Grade 4 student",
+            "studentGrade": "Grade 4",
+            "photoUrl": {
+              "src": "/images/parent-lakshmi.jpg",
+              "alt": "Mrs. S. Lakshmi",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            },
+            "rating": 5,
+            "content": "The school's value-based and activity-rich approach has brought out confidence and curiosity in my child.",
+            "isVerified": true,
+            "isPublished": true
+          },
+          {
+            "id": "test-2",
+            "authorName": "Mr. R. Prakash",
+            "relation": "Parent of Grade 2 student",
+            "studentGrade": "Grade 2",
+            "photoUrl": {
+              "src": "/images/parent-prakash.jpg",
+              "alt": "Mr. R. Prakash",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            },
+            "rating": 5,
+            "content": "A safe, nurturing and academically strong environment. We are happy with the individual attention and care.",
+            "isVerified": true,
+            "isPublished": true
+          }
+        ]
+      },
+      "contact": {
+        "isVisible": true,
+        "eyebrow": "Visit or Reach Us",
+        "title": "Contact Information",
+        "mapCtaLabel": "Open Map & Enquiry Form",
+        "mapCtaPath": "/contact"
+      }
+    },
+    "aboutus": {
+      "isVisible": true,
+      "title": "ABOUT US",
+      "path": "/about",
+      "order": 2,
+      "footerGroup": "quick",
+      "footerLabel": "About the Institution",
+      "seo": {
+        "title": "About Us | Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)",
+        "description": "Learn about our heritage, institutional history, vision, mission, and Ramakrishna Mission educational values.",
+        "keywords": "About RKM CBSE, Heritage, Swami Vivekananda Education, School Governance"
+      },
+      "banner": {
+        "isVisible": true,
+        "eyebrow": "About the Institution",
+        "title": "Heritage, Philosophy & Values",
+        "subtitle": "Guided by the Ramakrishna Mission ideal of Atmano Mokshartham Jagad Hitaya Cha — for one’s own spiritual upliftment and the welfare of the world."
+      },
+      "introduction": {
+        "isVisible": true,
+        "profileSectionEyebrow": "Institutional Profile",
+        "profileSectionTitle": "About Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)",
+        "historyCard": {
+          "isVisible": true,
+          "institutionalHistoryTitle": "Institutional History",
+          "institutionalHistoryBody": "Established as a new-generation CBSE school inspired by the educational movement initiated by Swami Vivekananda in 1897, the institution carries forward over a century of Ramakrishna Mission commitment to character-building, scientific temperament, and selfless civic service."
+        }
+      },
+      "vision": {
+        "isVisible": true,
+        "title": "Our Vision"
+      },
+      "mission": {
+        "isVisible": true,
+        "title": "Our Mission"
+      },
+      "coreValues": {
+        "isVisible": true,
+        "philosophyEyebrow": "Foundational Pillars",
+        "philosophyTitle": "Educational Philosophy & Core Values",
+        "philosophySubtitle": "We believe intellectual competence without moral character is incomplete.",
+        "items": [
+          {
+            "isVisible": true,
+            "title": "Shraddha (Faith & Earnestness)",
+            "description": "Approaching learning and duty with sincerity, humility, and self-confidence."
+          },
+          {
+            "isVisible": true,
+            "title": "Seva (Selfless Service)",
+            "description": "Recognizing service to humanity and community care as an essential part of life."
+          },
+          {
+            "isVisible": true,
+            "title": "Satyam (Truth & Integrity)",
+            "description": "Upholding honesty in thought, word, and academic conduct at all times."
+          },
+          {
+            "isVisible": true,
+            "title": "Samanvaya (Harmony)",
+            "description": "Harmonizing modern scientific inquiry with timeless Indian wisdom and respect for diversity."
+          }
+        ]
+      },
+      "inspirations": {
+        "isVisible": true,
+        "eyebrow": "Guiding Ideals",
+        "title": "Our Inspiration"
+      },
+      "principalMessage": {
+        "isVisible": false,
+        "badge": "Leadership Message",
+        "title": "Principal’s Message"
+      },
+      "management": {
+        "isVisible": false,
+        "governanceTitle": "School Management & Governance",
+        "governanceDescription": "Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) is administered by a dedicated Managing Committee comprising monastic trustees, educationists, and parent representatives in accordance with CBSE governance norms.",
+        "governingTrustLabel": "Governing Trust",
+        "governingTrustName": "Ramakrishna Mission / School Managing Committee (Configurable via CMS)",
+        "officeHoursLabel": "Administrative Office"
+      }
+    },
+    "academic": {
+      "isVisible": true,
+      "title": "ACADEMICS",
+      "path": "/academics",
+      "order": 3,
+      "footerGroup": "quick",
+      "footerLabel": "Academics & Curriculum",
+      "seo": {
+        "title": "Academics & Curriculum | Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)",
+        "description": "Explore our NEP-aligned CBSE curriculum, teaching methodologies, academic wings, and assessment framework.",
+        "keywords": "CBSE Curriculum, NEP 2020, Primary, Middle, Secondary Education"
+      },
+      "banner": {
+        "isVisible": true,
+        "eyebrow": "Academic Excellence",
+        "title": "Curriculum & Pedagogical Framework",
+        "subtitle": "Thoughtfully structured instruction blending NCERT/CBSE academic clarity with concentration, inquiry, and character formation."
+      },
+      "philosophy": {
+        "isVisible": true,
+        "philosophyEyebrow": "Academic Philosophy",
+        "philosophyTitle": "Assimilation of Ideas, Not Mere Memorisation",
+        "philosophyBody": "Our academic philosophy draws directly from Swami Vivekananda’s principle that true education builds concentration of mind and independent reasoning. Classrooms prioritize conceptual understanding, questioning, reading depth, and practical observation over rote recall.",
+        "confirmationNoticeVisible": true,
+        "confirmationNoticeLabel": "Curriculum & Grade Confirmation Notice:",
+        "confirmationNotice": "Specific grade-level intake, subject combinations, and CBSE affiliation codes are published strictly as confirmed by school management through official circulars and the Website CMS.",
+        "methodologiesCard": {
+          "isVisible": true,
+          "methodologiesTitle": "Teaching Methodologies",
+          "methodologies": [
+            "Experiential & inquiry-led classroom sessions aligned with NEP 2020.",
+            "Interactive smart-board visualisations and laboratory demonstrations.",
+            "Small-group mentoring, guided reading, and remedial academic support.",
+            "Integration of ethics, mindfulness, and Indian knowledge traditions."
+          ]
+        }
+      },
+      "programs": {
+        "isVisible": true,
+        "eyebrow": "Progressive CBSE Pathway",
+        "title": "Academic Programs",
+        "subtitle": "A strong CBSE foundation with age-appropriate, experiential and progressive learning.",
+        "items": [
+          {
+            "id": "early-years",
+            "isVisible": true,
+            "tabLabel": "Early Years (Pre-KG – UKG)",
+            "stageTitle": "Early Years Programme (Pre-KG – UKG)",
+            "ageGroup": "Ages 3 – 6 Years",
+            "nepStage": "NEP Foundational Stage",
+            "description": "A joyful and nurturing start to school through play, exploration and discovery.",
+            "features": [
+              {
+                "title": "Play-Based Learning",
+                "detail": "Montessori-inspired tactile kits and guided free play that spark natural curiosity.",
+                "iconKey": "puzzle"
+              },
+              {
+                "title": "Language & Early Literacy",
+                "detail": "Phonics, picture storytelling, rhymes, and joyful conversation skills.",
+                "iconKey": "book-open"
+              },
+              {
+                "title": "Numeracy & Problem Solving",
+                "detail": "Counting beads, pattern matching, shapes, and sorting through hands-on discovery.",
+                "iconKey": "calculator"
+              },
+              {
+                "title": "Creativity & Expression",
+                "detail": "Drawing, clay modelling, music, rhythm, and imaginative role play.",
+                "iconKey": "palette"
+              },
+              {
+                "title": "Values & Social Skills",
+                "detail": "Sharing, gratitude, morning prayer circles, and gentle mindfulness habits.",
+                "iconKey": "heart-handshake"
+              }
+            ],
+            "activities": [
+              "Storytelling & Puppet Circle",
+              "Montessori Sensory & Block Play",
+              "Nature Walks & Campus Gardening",
+              "Action Rhymes, Art & Craft"
+            ],
+            "photos": [
+              {
+                "isVisible": true,
+                "src": "/images/program-early-years.jpg",
+                "alt": "Early Years classroom with wooden Montessori learning toys and storybooks",
+                "showing": true,
+                "isBlur": true,
+                "isImageTag": true,
+                "imageTagText": "Under Construction",
+                "isClickable": false,
+                "link": "",
+                "imageTagPosition": "center",
+                "caption": "Joyful Early Years Learning Space"
+              },
+              {
+                "isVisible": true,
+                "src": "/images/campus-assembly.jpg",
+                "alt": "Serene open courtyard for morning prayer and gentle movement",
+                "showing": true,
+                "isBlur": true,
+                "isImageTag": true,
+                "imageTagText": "Under Construction",
+                "isClickable": false,
+                "link": "",
+                "imageTagPosition": "center",
+                "caption": "Serene Courtyard & Morning Circle"
+              }
+            ]
+          },
+          {
+            "id": "primary",
+            "isVisible": true,
+            "tabLabel": "Primary (Grades 1–2)",
+            "stageTitle": "Primary Programme (Grades 1 – 2)",
+            "ageGroup": "Ages 6 – 8 Years",
+            "nepStage": "NEP Foundational Consolidation",
+            "description": "Building strong foundational reading, mathematical thinking, curiosity and joyful classroom habits with caring mentorship.",
+            "features": [
+              {
+                "title": "Reading & Multilingual Fluency",
+                "detail": "Guided reading circles, vocabulary building, and expressive speaking & writing.",
+                "iconKey": "languages"
+              },
+              {
+                "title": "Conceptual Mathematics",
+                "detail": "Abacus, number sense, mental math games, and real-world problem activities.",
+                "iconKey": "calculator"
+              },
+              {
+                "title": "Environmental Discovery",
+                "detail": "Observing plants, seasons, health, and community life through experiential projects.",
+                "iconKey": "compass"
+              },
+              {
+                "title": "Arts, Yoga & Movement",
+                "detail": "Daily yogasanas, classical music, rhythmic movement, and creative art journals.",
+                "iconKey": "sparkles"
+              },
+              {
+                "title": "Character & Responsibility",
+                "detail": "Truthfulness, neatness, helping peers, and mindful listening in daily assemblies.",
+                "iconKey": "users"
+              }
+            ],
+            "activities": [
+              "Guided Library Reading Hour",
+              "Abacus & Math Manipulative Labs",
+              "Show-and-Tell & Elocution",
+              "Yoga, Music & Group Games"
+            ],
+            "photos": [
+              {
+                "isVisible": true,
+                "src": "/images/program-primary.jpg",
+                "alt": "Primary Grades 1 and 2 classroom with wooden desks, abacus, and storybooks",
+                "showing": true,
+                "isBlur": true,
+                "isImageTag": true,
+                "imageTagText": "Under Construction",
+                "isClickable": false,
+                "link": "",
+                "imageTagPosition": "center",
+                "caption": "Primary Interactive Classroom"
+              },
+              {
+                "isVisible": true,
+                "src": "/images/facility-library.jpg",
+                "alt": "School reading library with sunlit windows and bookshelves",
+                "showing": true,
+                "isBlur": true,
+                "isImageTag": true,
+                "imageTagText": "Under Construction",
+                "isClickable": false,
+                "link": "",
+                "imageTagPosition": "center",
+                "caption": "Central Reading Library"
+              }
+            ]
+          },
+          {
+            "id": "middle-primary",
+            "isVisible": true,
+            "tabLabel": "Middle Primary (Grades 3–5)",
+            "stageTitle": "Middle Primary Programme (Grades 3 – 5)",
+            "ageGroup": "Ages 8 – 11 Years",
+            "nepStage": "NEP Preparatory Stage",
+            "description": "Transitioning learners from concrete exploration to structured scientific inquiry, analytical reasoning, and confident expression.",
+            "features": [
+              {
+                "title": "Inquiry-Driven Science",
+                "detail": "Hands-on observations, simple experiments, and environmental stewardship projects.",
+                "iconKey": "flask-conical"
+              },
+              {
+                "title": "Applied Math & Logical Reasoning",
+                "detail": "Multi-step problem solving, geometry models, fractions, and mental agility.",
+                "iconKey": "calculator"
+              },
+              {
+                "title": "Language & Creative Writing",
+                "detail": "Comprehension, grammar mastery, debate, and bilingual literary appreciation.",
+                "iconKey": "book-open"
+              },
+              {
+                "title": "Digital & Library Research",
+                "detail": "Guided library reference work, project presentations, and responsible digital skills.",
+                "iconKey": "compass"
+              },
+              {
+                "title": "Leadership & Seva Spirit",
+                "detail": "House activities, teamwork, Vivekananda youth stories, and community care.",
+                "iconKey": "heart-handshake"
+              }
+            ],
+            "activities": [
+              "Science Discovery & Model Building",
+              "Reading Week & Book Reviews",
+              "Inter-House Quiz & Elocution",
+              "Yoga, Athletics & Cultural Clubs"
+            ],
+            "photos": [
+              {
+                "isVisible": true,
+                "src": "/images/facility-science.jpg",
+                "alt": "Science discovery laboratory with microscopes and learning workstations",
+                "showing": true,
+                "isBlur": true,
+                "isImageTag": true,
+                "imageTagText": "Under Construction",
+                "isClickable": false,
+                "link": "",
+                "imageTagPosition": "center",
+                "caption": "Hands-On Science Discovery Lab"
+              },
+              {
+                "isVisible": true,
+                "src": "/images/facility-library.jpg",
+                "alt": "Central library supporting reading and project exploration",
+                "showing": true,
+                "isBlur": true,
+                "isImageTag": true,
+                "imageTagText": "Under Construction",
+                "isClickable": false,
+                "link": "",
+                "imageTagPosition": "center",
+                "caption": "Library & Guided Research"
+              }
+            ]
+          }
+        ]
+      },
+      "wings": {
+        "isVisible": false,
+        "wingsEyebrow": "Academic Wings",
+        "wingsTitle": "Primary, Middle & Secondary Education",
+        "items": [
+          {
+            "id": "wing-primary",
+            "isVisible": true,
+            "title": "Primary Education",
+            "subtitle": "Foundational & Preparatory Learning Stage",
+            "description": "Focuses on joyful foundational literacy, numeracy, nature observation, storytelling, creative expression, and gentle habit formation in a nurturing environment.",
+            "highlights": [
+              "Activity-based & experiential classroom learning",
+              "Strong focus on reading fluency and foundational mathematics",
+              "Art, craft, music, yoga, and outdoor play"
+            ],
+            "statusNote": "Exact grade intake confirmed per academic session circular."
+          },
+          {
+            "id": "wing-middle",
+            "isVisible": true,
+            "title": "Middle School",
+            "subtitle": "Exploratory & Conceptual Stage",
+            "description": "Deepens analytical thinking across Mathematics, Integrated Sciences, Social Sciences, and Languages while introducing structured laboratory observation and project work.",
+            "highlights": [
+              "Hands-on science & computer laboratory sessions",
+              "Structured reading, debate, and communication workshops",
+              "Value education & community service projects"
+            ],
+            "statusNote": "Aligned with NCERT & CBSE middle-stage framework as confirmed by school."
+          },
+          {
+            "id": "wing-secondary",
+            "isVisible": true,
+            "title": "Secondary Education",
+            "subtitle": "Academic Mastery & Board Readiness Stage",
+            "description": "Prepares students with rigorous conceptual clarity, disciplined study habits, continuous diagnostic assessment, and ethical leadership for CBSE board pathways.",
+            "highlights": [
+              "Subject-specialist mentorship and lab practicals",
+              "Continuous formative & summative assessment support",
+              "Career awareness, ethics, and resilience coaching"
+            ],
+            "statusNote": "Grade openings subject to official CBSE affiliation & school confirmation."
+          }
+        ]
+      },
+      "curriculumAndExams": {
+        "isVisible": true,
+        "examSystem": {
+          "isVisible": true,
+          "examSystemTitle": "Examination & Assessment System",
+          "examSystemBody": "Assessment combines continuous formative observations, practical notebooks, project presentations, periodic assessments, and term examinations in accordance with CBSE holistic progress guidelines."
+        },
+        "calendar": {
+          "isVisible": true,
+          "calendarTitle": "Academic Calendar",
+          "calendarBody": "The annual academic calendar outlines term dates, periodic assessments, parent-teacher conferences, and cultural observances. Published each session by the Principal’s Office."
+        },
+        "resources": {
+          "isVisible": true,
+          "resourcesTitle": "Learning Resources",
+          "resourcesBody": "Enrolled students access curated NCERT references, lab manuals, and digital study materials through the Central Library and the Student Portal.",
+          "documents": [
+            {
+              "id": "doc-1",
+              "isVisible": true,
+              "title": "Academic Calendar & Holiday Schedule (Template / Pending Session Confirmation)",
+              "category": "Academic",
+              "publishedAt": "2026-04-01",
+              "fileUrl": "#academic-calendar"
+            },
+            {
+              "id": "doc-2",
+              "isVisible": true,
+              "title": "Admission Information Brochure & Document Checklist",
+              "category": "Admissions",
+              "publishedAt": "2026-04-05",
+              "fileUrl": "#admission-checklist"
+            }
+          ]
+        }
+      }
+    },
+    "admission": {
+      "isVisible": true,
+      "title": "ADMISSIONS",
+      "path": "/admissions",
+      "order": 4,
+      "footerGroup": "quick",
+      "footerLabel": "Admissions Procedure",
+      "seo": {
+        "title": "Admissions | Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)",
+        "description": "Admission procedure, eligibility criteria, required documents, FAQs, and online admission enquiry form.",
+        "keywords": "School Admissions, CBSE Admission Enquiry, Kanchipuram School"
+      },
+      "banner": {
+        "isVisible": true,
+        "eyebrow": "Admissions",
+        "title": "Join Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)",
+        "subtitle": "Admissions enquiry for the upcoming academic session is open. Exact grade availability, fee structure, and interaction dates are governed by official school circulars."
+      },
+      "admissionProcess": {
+        "isVisible": true,
+        "procedureEyebrow": "Step-by-Step",
+        "procedureTitle": "Admission Procedure",
+        "procedureSubtitle": "A transparent, respectful, and family-friendly admission journey.",
+        "steps": [
+          {
+            "id": "step-1",
+            "isVisible": true,
+            "step": "01",
+            "title": "Submit Online Enquiry",
+            "description": "Complete the Online Admission Enquiry Form with student details and preferred academic stage."
+          },
+          {
+            "id": "step-2",
+            "isVisible": true,
+            "step": "02",
+            "title": "Campus Orientation & Counselling",
+            "description": "Our Admissions Office schedules a campus visit and shares confirmed class openings."
+          },
+          {
+            "id": "step-3",
+            "isVisible": true,
+            "step": "03",
+            "title": "Registration & Student Interaction",
+            "description": "Submit the registration form along with age-appropriate academic readiness interaction."
+          },
+          {
+            "id": "step-4",
+            "isVisible": true,
+            "step": "04",
+            "title": "Document Verification & Enrolment",
+            "description": "Complete verification of original documents and prescribed fee formalities to confirm seat."
+          }
+        ]
+      },
+      "eligibilityAndDocs": {
+        "isVisible": true,
+        "eligibility": {
+          "isVisible": true,
+          "eligibilityTitle": "Eligibility Criteria",
+          "eligibilityBody": "Age and class eligibility strictly follow NEP 2020 and CBSE age norms as applicable in the state. Confirmed class-wise intake and age cut-off dates are notified by the Admissions Office for each academic session."
+        },
+        "requiredDocuments": {
+          "isVisible": true,
+          "requiredDocumentsTitle": "Required Documents",
+          "requiredDocuments": [
+            "Original / Attested Birth Certificate issued by Municipal Corporation / Competent Authority",
+            "Transfer Certificate (TC) from previous recognised school (where applicable)",
+            "Previous Academic Progress Report / Marksheet",
+            "Recent passport-size photographs of Student and Parents/Guardians",
+            "Aadhaar Card / Valid Government Identity & Residence Proof copy",
+            "Medical fitness & immunisation record"
+          ]
+        },
+        "feeInfo": {
+          "isVisible": true,
+          "feeInfoTitle": "Fee Information",
+          "feeInfoBody": "The approved fee structure (registration, tuition, and optional transport charges) is transparently shared during admissions counselling and published via official school circulars once ratified by the Managing Committee."
+        }
+      },
+      "faqs": {
+        "isVisible": true,
+        "eyebrow": "Parent Guidance",
+        "title": "Frequently Asked Questions",
+        "items": [
+          {
+            "id": "faq-1",
+            "isVisible": true,
+            "category": "Admissions",
+            "question": "How do parents initiate an admission enquiry?",
+            "answer": "Parents may submit the Online Admission Enquiry Form on the Admissions page or visit the School Admissions Office during working hours. The admissions team will respond with confirmed grade openings and interaction schedules."
+          },
+          {
+            "id": "faq-2",
+            "isVisible": true,
+            "category": "Curriculum",
+            "question": "Which grades are open for the upcoming academic session?",
+            "answer": "Confirmed class and section availability is published in the official Admissions Notification managed via the School Administration CMS. Please submit an enquiry for the specific stage you are considering."
+          },
+          {
+            "id": "faq-3",
+            "isVisible": true,
+            "category": "Documents",
+            "question": "What documents are typically required at the time of admission?",
+            "answer": "Standard documents include the student’s Birth Certificate, Transfer Certificate (where applicable), previous academic progress record, passport-size photographs, and parent/student identity proof as per CBSE norms."
+          },
+          {
+            "id": "faq-4",
+            "isVisible": true,
+            "category": "Campus",
+            "question": "Does the school provide value education alongside CBSE academics?",
+            "answer": "Yes. Daily assemblies, meditation, value-education sessions, yoga, and community service are integral to the school timetable alongside NCERT/CBSE academics."
+          }
+        ]
+      },
+      "enquiryForm": {
+        "isVisible": true,
+        "title": "Online Admission Enquiry Form",
+        "subtitle": "Complete the form below to receive confirmed grade availability and admission guidance.",
+        "fields": {
+          "studentName": {
+            "isVisible": true,
+            "label": "Student Full Name *",
+            "placeholder": "e.g., Aarav Sharma",
+            "errorMinLength": "Student name must be at least 2 characters"
+          },
+          "dateOfBirth": {
+            "isVisible": true,
+            "label": "Date of Birth *",
+            "errorRequired": "Please provide student date of birth"
+          },
+          "applyingForStage": {
+            "isVisible": true,
+            "label": "Academic Stage Applying For *",
+            "placeholder": "Select Academic Stage",
+            "errorRequired": "Please select an academic stage",
+            "options": [
+              {
+                "isVisible": true,
+                "value": "Primary Education",
+                "label": "Primary Education (Subject to Intake Notice)"
+              },
+              {
+                "isVisible": true,
+                "value": "Middle School",
+                "label": "Middle School (Subject to Intake Notice)"
+              },
+              {
+                "isVisible": true,
+                "value": "Secondary Education",
+                "label": "Secondary Education (Subject to Confirmation)"
+              }
+            ]
+          },
+          "parentName": {
+            "isVisible": true,
+            "label": "Parent / Guardian Name *",
+            "placeholder": "Parent or guardian full name",
+            "errorRequired": "Parent / Guardian name is required"
+          },
+          "email": {
+            "isVisible": true,
+            "label": "Email Address *",
+            "placeholder": "parent@example.com",
+            "errorInvalid": "Please enter a valid email address"
+          },
+          "phone": {
+            "isVisible": true,
+            "label": "Mobile Number *",
+            "placeholder": "+91 98000 00000",
+            "errorInvalid": "Please enter a valid 10+ digit contact number"
+          },
+          "previousSchool": {
+            "isVisible": true,
+            "label": "Current / Previous School",
+            "placeholder": "Optional"
+          },
+          "city": {
+            "isVisible": true,
+            "label": "City / Town *",
+            "placeholder": "Your city",
+            "errorRequired": "City is required"
+          },
+          "message": {
+            "isVisible": true,
+            "label": "Questions or Additional Notes",
+            "placeholder": "Mention preferred class/grade or specific queries...",
+            "errorMaxLength": "Message cannot exceed 500 characters"
+          }
+        },
+        "disclaimer": "Submitting an enquiry does not constitute confirmed admission.",
+        "submitButtonLabel": "Submit Enquiry",
+        "submittingLabel": "Submitting...",
+        "success": {
+          "title": "Admission Enquiry Received",
+          "descriptionTemplate": "Thank you for your interest in {schoolName}. Our Admissions Office will review your enquiry and reach out shortly.",
+          "referenceLabel": "Enquiry Reference Number",
+          "resetButtonLabel": "Submit Another Enquiry"
+        }
+      }
+    },
+    "facilities": {
+      "isVisible": false,
+      "title": "FACILITIES",
+      "path": "/facilities",
+      "order": 5,
+      "footerGroup": "quick",
+      "footerLabel": "Campus Facilities",
+      "seo": {
+        "title": "Facilities & Infrastructure | Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)",
+        "description": "Smart classrooms, science and computer labs, central library, yoga pavilion, auditorium, and campus safety.",
+        "keywords": "School Facilities, Science Lab, Library, Yoga Pavilion"
+      },
+      "banner": {
+        "isVisible": true,
+        "eyebrow": "Campus Infrastructure",
+        "title": "Facilities & Learning Spaces",
+        "subtitle": "Calm, purposeful, and safety-compliant environments crafted for academic exploration, physical vitality, and inner reflection."
+      },
+      "facilitiesGrid": {
+        "isVisible": true,
+        "eyebrow": "Verified Facilities",
+        "title": "Available Campus Infrastructure",
+        "subtitle": "Only facilities actively verified and confirmed by school administration are listed below."
+      },
+      "facilityItems": [
+        {
+          "id": "fac-smart-class",
+          "title": "Smart Classrooms",
+          "category": "Academic Spaces",
+          "description": "Well-ventilated, sunlit classrooms equipped with ergonomic furniture and interactive digital teaching boards for visual conceptual clarity.",
+          "imageUrl": {
+            "src": "/images/hero-campus.jpg",
+            "alt": "Smart Classrooms",
+            "showing": true,
+            "isBlur": false,
+            "isImageTag": false,
+            "imageTagText": "",
+            "isClickable": false,
+            "link": "",
+            "imageTagPosition": "center"
+          },
+          "isAvailable": true,
+          "specifications": [
+            "Natural cross-ventilation",
+            "Interactive smart display",
+            "Student-centric seating"
+          ]
+        },
+        {
+          "id": "fac-science-lab",
+          "title": "Science Laboratories",
+          "category": "Laboratories",
+          "description": "Dedicated Physics, Chemistry, and Biology laboratory spaces designed for safe, hands-on experimentation and scientific inquiry.",
+          "imageUrl": {
+            "src": "/images/facility-science.jpg",
+            "alt": "Science Laboratories",
+            "showing": true,
+            "isBlur": false,
+            "isImageTag": false,
+            "imageTagText": "",
+            "isClickable": false,
+            "link": "",
+            "imageTagPosition": "center"
+          },
+          "isAvailable": true,
+          "specifications": [
+            "Safety-compliant lab benches",
+            "Optical microscopes & apparatus",
+            "Guided practical sessions"
+          ]
+        },
+        {
+          "id": "fac-computer-lab",
+          "title": "Computer Laboratories",
+          "category": "Technology",
+          "description": "Structured computing workstations supporting digital literacy, algorithmic thinking, and supervised academic research.",
+          "imageUrl": {
+            "src": "/images/facility-science.jpg",
+            "alt": "Computer Laboratories",
+            "showing": true,
+            "isBlur": false,
+            "isImageTag": false,
+            "imageTagText": "",
+            "isClickable": false,
+            "link": "",
+            "imageTagPosition": "center"
+          },
+          "isAvailable": true,
+          "specifications": [
+            "Individual student workstations",
+            "Filtered academic internet access",
+            "Coding & ICT curriculum"
+          ]
+        },
+        {
+          "id": "fac-library",
+          "title": "Central Library & Reading Room",
+          "category": "Learning Resources",
+          "description": "A serene teakwood reading room stocked with reference texts, literature, Ramakrishna-Vivekananda publications, and age-appropriate periodicals.",
+          "imageUrl": {
+            "src": "/images/facility-library.jpg",
+            "alt": "Central Library & Reading Room",
+            "showing": true,
+            "isBlur": false,
+            "isImageTag": false,
+            "imageTagText": "",
+            "isClickable": false,
+            "link": "",
+            "imageTagPosition": "center"
+          },
+          "isAvailable": true,
+          "specifications": [
+            "Quiet study tables",
+            "Curated multilingual collection",
+            "Reference & borrowing system"
+          ]
+        },
+        {
+          "id": "fac-sports",
+          "title": "Sports Facilities & Yoga Pavilion",
+          "category": "Athletics & Wellness",
+          "description": "Outdoor playfields and a serene covered yoga pavilion for morning pranayama, athletics, and team sports under trained instructors.",
+          "imageUrl": {
+            "src": "/images/campus-assembly.jpg",
+            "alt": "Sports Facilities & Yoga Pavilion",
+            "showing": true,
+            "isBlur": false,
+            "isImageTag": false,
+            "imageTagText": "",
+            "isClickable": false,
+            "link": "",
+            "imageTagPosition": "center"
+          },
+          "isAvailable": true,
+          "specifications": [
+            "Morning yoga pavilion",
+            "Track & outdoor field games",
+            "First-aid readiness"
+          ]
+        },
+        {
+          "id": "fac-auditorium",
+          "title": "Auditorium & Prayer Hall",
+          "category": "Culture & Assembly",
+          "description": "A dignified assembly and cultural hall hosting morning prayers, value-education talks, music recitals, and academic seminars.",
+          "isAvailable": true,
+          "specifications": [
+            "Acoustic design",
+            "Stage lighting & sound",
+            "Seating for school assemblies"
+          ]
+        },
+        {
+          "id": "fac-transport",
+          "title": "School Transportation",
+          "category": "Campus Services",
+          "description": "Planned bus routes with trained attendants and safety protocols; route coverage is confirmed annually by the Transport Office.",
+          "isAvailable": true,
+          "specifications": [
+            "Route verification via Admissions Office",
+            "Trained bus attendants",
+            "Safety compliance checks"
+          ]
+        },
+        {
+          "id": "fac-campus",
+          "title": "Campus Infrastructure & Safety",
+          "category": "Campus",
+          "description": "Green, pedestrian-friendly campus with filtered drinking water, CCTV monitoring in common corridors, and dedicated medical room.",
+          "imageUrl": {
+            "src": "/images/hero-campus.jpg",
+            "alt": "Campus Infrastructure & Safety",
+            "showing": true,
+            "isBlur": false,
+            "isImageTag": false,
+            "imageTagText": "",
+            "isClickable": false,
+            "link": "",
+            "imageTagPosition": "center"
+          },
+          "isAvailable": true,
+          "specifications": [
+            "24x7 campus security",
+            "Medical & first-aid infirmary",
+            "Eco-conscious green grounds"
+          ]
+        }
+      ]
+    },
+    "campus-life": {
+      "isVisible": false,
+      "title": "CAMPUS LIFE",
+      "path": "/campus-life",
+      "order": 6,
+      "footerGroup": "quick",
+      "footerLabel": "Campus Life & Values",
+      "seo": {
+        "title": "Campus Life | Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)",
+        "description": "Sports, yoga & meditation, cultural programmes, student clubs, and community seva initiatives.",
+        "keywords": "Campus Life, Yoga, Sports, Cultural Programmes, Seva"
+      },
+      "banner": {
+        "isVisible": true,
+        "eyebrow": "Student Formation",
+        "title": "Campus Life",
+        "subtitle": "Every day on campus balances intellectual rigour with yoga, cultural expression, outdoor sports, and selfless community service."
+      },
+      "dailyRhythm": {
+        "isVisible": true,
+        "dailyRhythmEyebrow": "Daily Rhythm",
+        "dailyRhythmTitle": "A Harmonious Environment for Mind & Body",
+        "dailyRhythmBody": "In the Ramakrishna Mission tradition, campus life is itself an educator. Students begin the morning with serene assembly prayers and yoga before transitioning into interactive classrooms, science laboratories, library reading periods, and afternoon athletics.",
+        "dailyRhythmImages": [
+          {
+            "isVisible": true,
+            "src": "/images/campus-assembly.jpg",
+            "alt": "Morning Yoga Pavilion",
+            "showing": true,
+            "isBlur": false,
+            "isImageTag": false,
+            "imageTagText": "",
+            "isClickable": false,
+            "link": "",
+            "imageTagPosition": "center"
+          },
+          {
+            "isVisible": true,
+            "src": "/images/hero-campus.jpg",
+            "alt": "Campus Lawn and Academic Building",
+            "showing": true,
+            "isBlur": false,
+            "isImageTag": false,
+            "imageTagText": "",
+            "isClickable": false,
+            "link": "",
+            "imageTagPosition": "center"
+          }
+        ]
+      },
+      "activities": {
+        "isVisible": true,
+        "pillarsEyebrow": "Co-Curricular Pillars",
+        "pillarsTitle": "Sports, Yoga, Culture & Seva",
+        "pillars": [
+          {
+            "id": "pil-1",
+            "isVisible": true,
+            "title": "Sports & Athletics",
+            "category": "Physical Vitality",
+            "description": "Structured outdoor sports, track athletics, and house games cultivating stamina, teamwork, and fair play.",
+            "iconKey": "trophy"
+          },
+          {
+            "id": "pil-2",
+            "isVisible": true,
+            "title": "Yoga & Meditation",
+            "category": "Inner Stillness",
+            "description": "Daily morning pranayama, surya namaskar, and guided quiet meditation in our open-air pavilion to strengthen concentration.",
+            "iconKey": "sun"
+          },
+          {
+            "id": "pil-3",
+            "isVisible": true,
+            "title": "Cultural Programmes",
+            "category": "Arts & Heritage",
+            "description": "Classical music, recitation, theatre, and traditional fine arts fostering aesthetic sensitivity and stage confidence.",
+            "iconKey": "music"
+          },
+          {
+            "id": "pil-4",
+            "isVisible": true,
+            "title": "Celebrations & Observances",
+            "category": "Institutional Spirit",
+            "description": "Thoughtful observances of National Youth Day, Independence Day, Republic Day, Teachers’ Day, and Guru Jayantis.",
+            "iconKey": "sparkles"
+          },
+          {
+            "id": "pil-5",
+            "isVisible": true,
+            "title": "Student Clubs & Activities",
+            "category": "Co-Curricular",
+            "description": "Science Inquiry Club, Literary & Debating Circle, Eco-Club, and Mathematics Society encouraging peer collaboration.",
+            "iconKey": "users"
+          },
+          {
+            "id": "pil-6",
+            "isVisible": true,
+            "title": "Community Service (Seva)",
+            "category": "Social Responsibility",
+            "description": "Age-appropriate neighbourhood outreach, campus greening, and sharing drives embodying “Service to Man is Service to God.”",
+            "iconKey": "heart-handshake"
+          },
+          {
+            "id": "pil-7",
+            "isVisible": true,
+            "title": "Inter-House & Academic Competitions",
+            "category": "Healthy Excellence",
+            "description": "Elocution, quiz, science exhibition, and sports meets designed to build confidence and gracious sportsmanship.",
+            "iconKey": "award"
+          }
+        ]
+      }
+    },
+    "gallery": {
+      "isVisible": false,
+      "title": "GALLERY",
+      "path": "/gallery",
+      "order": 7,
+      "footerGroup": "community",
+      "footerLabel": "Photo & Video Gallery",
+      "seo": {
+        "title": "Photo & Video Gallery | Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)",
+        "description": "Explore campus architecture, academic laboratories, cultural events, and student life archives.",
+        "keywords": "School Gallery, Campus Photos, School Videos"
+      },
+      "banner": {
+        "isVisible": true,
+        "eyebrow": "Campus Archives",
+        "title": "Photo & Video Gallery",
+        "subtitle": "Explore campus architecture, academic laboratories, cultural celebrations, and student life."
+      },
+      "categories": [
+        "All",
+        "Campus",
+        "Academics",
+        "Campus Life"
+      ],
+      "albums": {
+        "isVisible": true,
+        "title": "Event & Campus Albums",
+        "allCollectionsBadge": "All Collections",
+        "allCollectionsTitle": "All Campus Photographs",
+        "allCollectionsDescription": "View photographs across every published campus album.",
+        "items": [
+          {
+            "id": "alb-campus",
+            "isVisible": true,
+            "title": "Campus Architecture & Grounds",
+            "category": "Campus",
+            "date": "2026-10-15",
+            "description": "Serene academic blocks, shaded walkways, and open green spaces.",
+            "coverUrl": {
+              "src": "/images/hero-campus.jpg",
+              "alt": "Campus Architecture & Grounds",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            },
+            "photoCount": 2
+          },
+          {
+            "id": "alb-academics",
+            "isVisible": true,
+            "title": "Library & Laboratories",
+            "category": "Academics",
+            "date": "2026-10-22",
+            "description": "Dedicated spaces for quiet study, reading, and scientific inquiry.",
+            "coverUrl": {
+              "src": "/images/facility-library.jpg",
+              "alt": "Library & Laboratories",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            },
+            "photoCount": 2
+          }
+        ]
+      },
+      "photos": {
+        "isVisible": true,
+        "title": "Photographs",
+        "items": [
+          {
+            "id": "pho-1",
+            "isVisible": true,
+            "albumId": "alb-campus",
+            "title": "Main Heritage Academic Block",
+            "category": "Campus",
+            "imageUrl": {
+              "src": "/images/hero-campus.jpg",
+              "alt": "Main Heritage Academic Block",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            },
+            "caption": "Morning sunlight across the main campus lawn and academic facade.",
+            "takenAt": "2026-10-15"
+          },
+          {
+            "id": "pho-2",
+            "isVisible": true,
+            "albumId": "alb-academics",
+            "title": "Central Library Reading Hall",
+            "category": "Academics",
+            "imageUrl": {
+              "src": "/images/facility-library.jpg",
+              "alt": "Central Library Reading Hall",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            },
+            "caption": "Quiet teakwood reading room overlooking campus greenery.",
+            "takenAt": "2026-10-22"
+          },
+          {
+            "id": "pho-3",
+            "isVisible": true,
+            "albumId": "alb-academics",
+            "title": "Composite Science Laboratory",
+            "category": "Academics",
+            "imageUrl": {
+              "src": "/images/facility-science.jpg",
+              "alt": "Composite Science Laboratory",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            },
+            "caption": "Equipped workbenches for guided physics, chemistry, and biology practicals.",
+            "takenAt": "2026-10-24"
+          },
+          {
+            "id": "pho-4",
+            "isVisible": true,
+            "albumId": "alb-campus",
+            "title": "Morning Yoga & Courtyard Pavilion",
+            "category": "Campus Life",
+            "imageUrl": {
+              "src": "/images/campus-assembly.jpg",
+              "alt": "Morning Yoga & Courtyard Pavilion",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            },
+            "caption": "Serene open-air stone pavilion for morning meditation, yoga, and cultural gatherings.",
+            "takenAt": "2026-10-26"
+          }
+        ]
+      },
+      "videos": {
+        "isVisible": true,
+        "title": "Video Gallery",
+        "subtitle": "School documentaries, campus tours, and event highlights.",
+        "items": [
+          {
+            "id": "vid-1",
+            "isVisible": true,
+            "title": "Campus Tour & Educational Philosophy Overview",
+            "category": "Campus",
+            "duration": "03:45",
+            "thumbnailUrl": {
+              "src": "/images/hero-campus.jpg",
+              "alt": "Campus Tour & Educational Philosophy Overview",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            },
+            "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4",
+            "description": "An introduction to the school campus, daily rhythm, and Ramakrishna Mission ideals.",
+            "publishedAt": "2026-10-20"
+          },
+          {
+            "id": "vid-2",
+            "isVisible": true,
+            "title": "Inside Our Library & Science Laboratories",
+            "category": "Academics",
+            "duration": "02:30",
+            "thumbnailUrl": {
+              "src": "/images/facility-science.jpg",
+              "alt": "Inside Our Library & Science Laboratories",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            },
+            "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4",
+            "description": "A walkthrough of our reading room and hands-on learning facilities.",
+            "publishedAt": "2026-10-28"
+          }
+        ]
+      }
+    },
+    "news-events": {
+      "isVisible": true,
+      "title": "NEWS & EVENTS",
+      "path": "/news-events",
+      "order": 8,
+      "footerGroup": "community",
+      "footerLabel": "News, Events & Circulars",
+      "seo": {
+        "title": "News, Events & Circulars | Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)",
+        "description": "Official school announcements, upcoming events, and downloadable circulars.",
+        "keywords": "School News, Events Calendar, Official Circulars"
+      },
+      "banner": {
+        "isVisible": false,
+        "eyebrow": "Communications & Calendar",
+        "title": "News, Events & Circulars",
+        "subtitle": "Stay informed with official announcements, upcoming academic and cultural events, and published school circulars."
+      },
+      "announcements": {
+        "isVisible": true,
+        "tabLabel": "Announcements & Archive",
+        "items": [
+          {
+            "id": "news-1",
+            "title": "Admissions Enquiry Open for Upcoming Academic Session",
+            "slug": "admissions-enquiry-open",
+            "category": "Announcement",
+            "summary": "Prospective parents may now submit online admission enquiries and schedule campus orientation visits through the Admissions Office.",
+            "content": "Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) welcomes admission enquiries for the upcoming academic session. Parents are requested to review the eligibility guidelines and submit the online enquiry form for an official callback from the Admissions Desk.",
+            "publishedAt": "2026-11-15",
+            "isPinned": true,
+            "isPublished": true
+          },
+          {
+            "id": "news-2",
+            "title": "Guidelines for Morning Assembly, Uniform & Value Education Sessions",
+            "slug": "morning-assembly-guidelines",
+            "category": "Notice",
+            "summary": "Updated schedule for daily prayer, thought-for-the-day reflections, and Wednesday yoga sessions across all sections.",
+            "content": "All students are encouraged to arrive 10 minutes prior to the morning bell to participate serenely in the daily assembly, Shanti Path, and mindfulness reflection.",
+            "publishedAt": "2026-11-10",
+            "isPinned": false,
+            "isPublished": false
+          },
+          {
+            "id": "news-3",
+            "title": "Library Reading Week & Vivekananda Literature Exhibition",
+            "slug": "library-reading-week",
+            "category": "Academic",
+            "summary": "A week-long curated book exhibition encouraging students to cultivate daily reading habits and reflective journaling.",
+            "content": "The Central Library will host a curated display of biographies, science discovery books, and Ramakrishna-Vivekananda youth literature during school hours.",
+            "publishedAt": "2026-11-02",
+            "isPinned": false,
+            "isPublished": false
+          }
+        ]
+      },
+      "events": {
+        "isVisible": false,
+        "tabLabel": "School Events",
+        "items": [
+          {
+            "id": "evt-1",
+            "title": "National Youth Day & Swami Vivekananda Jayanti Observance",
+            "date": "2027-01-12",
+            "time": "08:30 AM – 11:30 AM",
+            "venue": "School Auditorium & Prayer Hall",
+            "category": "Spiritual",
+            "summary": "Vedic chanting, keynote address on Swami Vivekananda’s message to youth, student elocution, and community seva pledge.",
+            "description": "A solemn and inspiring morning gathering celebrating Swami Vivekananda’s Jayanti with student speeches, devotional music, and an exhibition on character building.",
+            "imageUrl": {
+              "src": "/images/hero-campus.jpg",
+              "alt": "National Youth Day & Swami Vivekananda Jayanti Observance",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            },
+            "isPublished": true
+          },
+          {
+            "id": "evt-2",
+            "title": "Annual Science & Inquiry Exhibition — \"Pragya\"",
+            "date": "2026-12-18",
+            "time": "09:30 AM – 01:30 PM",
+            "venue": "Science Block & Courtyard",
+            "category": "Academic",
+            "summary": "Student-led working models, environmental sustainability demonstrations, and mathematics puzzles open to parents.",
+            "description": "Students present experimental models and inquiry projects guided by faculty mentors, highlighting curiosity and scientific temper.",
+            "imageUrl": {
+              "src": "/images/facility-science.jpg",
+              "alt": "Annual Science & Inquiry Exhibition — \"Pragya\"",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            },
+            "isPublished": true
+          },
+          {
+            "id": "evt-3",
+            "title": "Annual Sports & Yoga Demonstration Day",
+            "date": "2027-01-26",
+            "time": "08:00 AM – 12:00 PM",
+            "venue": "Main School Playfield",
+            "category": "Sports",
+            "summary": "Flag hoisting, synchronized yoga formations, track events, and inter-house sportsmanship awards.",
+            "description": "Celebrating physical vitality, teamwork, and national spirit on Republic Day morning with athletics and rhythmic yoga.",
+            "imageUrl": {
+              "src": "/images/facility-library.jpg",
+              "alt": "Annual Sports & Yoga Demonstration Day",
+              "showing": true,
+              "isBlur": false,
+              "isImageTag": false,
+              "imageTagText": "",
+              "isClickable": false,
+              "link": "",
+              "imageTagPosition": "center"
+            },
+            "isPublished": true
+          }
+        ]
+      },
+      "circulars": {
+        "isVisible": false,
+        "tabLabel": "Official Circulars",
+        "items": [
+          {
+            "id": "cir-1",
+            "isVisible": true,
+            "referenceNo": "SRKM/CIR/2026-27/014",
+            "title": "Winter Uniform & Morning Timing Advisory",
+            "audience": "Parents",
+            "publishedAt": "2026-11-20",
+            "summary": "Advisory regarding prescribed winter uniform attire and morning gate timings effective December 1."
+          },
+          {
+            "id": "cir-2",
+            "isVisible": true,
+            "referenceNo": "SRKM/CIR/2026-27/012",
+            "title": "Parent-Teacher Academic Review Meeting Schedule",
+            "audience": "All",
+            "publishedAt": "2026-11-12",
+            "summary": "Class-wise time slots for Term-I holistic progress review with class mentors."
+          },
+          {
+            "id": "cir-3",
+            "isVisible": true,
+            "referenceNo": "SRKM/CIR/2026-27/009",
+            "title": "Library Book Return & Holiday Reading List",
+            "audience": "Students",
+            "publishedAt": "2026-11-01",
+            "summary": "Instructions for returning library books prior to term break and recommended reading titles."
+          }
+        ]
+      }
+    },
+    "contact": {
+      "isVisible": true,
+      "title": "CONTACT",
+      "path": "/contact",
+      "order": 9,
+      "footerGroup": "community",
+      "footerLabel": "Contact & Directions",
+      "seo": {
+        "title": "Contact Us | Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)",
+        "description": "Campus address in Pazhaveri Village, Thirumukkudal, office timings, phone numbers, email, and enquiry form.",
+        "keywords": "Contact School, Campus Map, Admissions Office"
+      },
+      "banner": {
+        "isVisible": true,
+        "eyebrow": "Reach the School Office",
+        "title": "Contact Us",
+        "subtitle": "We welcome inquiries from prospective families, community members, and partners."
+      },
+      "contactDetails": {
+        "isVisible": true,
+        "cardTitle": "Campus Office Details",
+        "cardSubtitle": "",
+        "cardSubtitle-original-dummy": "Campus location and official contact details (managed via Admin CMS).",
+        "schoolName": "Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)",
+        "motto": "Education for Excellence. Values for Life.",
+        "affiliationLabel": "Proposed CBSE Curriculum Institution (Official Affiliation Code Pending Confirmation)",
+        "addressLine1": "Pazhaveri Village, Thirumukkudal,",
+        "addressLine2": "Uthiramerur Taluk, Kanchipuram District,",
+        "cityStatePin": "Tamil Nadu – 631606, India.",
+        "phonePrimary": "+91 9003222725",
+        "phoneAdmissions": "9003222726, 9003222728",
+        "emailGeneral": "officeadmin.rkmcbse@gmail.com",
+        "emailAdmissions": "principal.rkmcbse@gmail.com",
+        "officeHours": "Monday to Saturday: 8:30 AM – 3:30 PM (Closed on Gazetted Holidays)"
+      },
+      "campusMap": {
+        "isVisible": true,
+        "title": "Campus Map",
+        "directionsLabel": "Directions",
+        "mapEmbedUrl": "https://maps.google.com/maps?q=Pazhaveri+Village,+Thirumukkudal,+Uthiramerur+Taluk,+Kanchipuram+District,+Tamil+Nadu+631606,+India&output=embed",
+        "mapDirectionsUrl": "https://www.google.com/maps/search/?api=1&query=Pazhaveri+Village,+Thirumukkudal,+Uthiramerur+Taluk,+Kanchipuram+District,+Tamil+Nadu+631606,+India"
+      },
+      "contactForm": {
+        "isVisible": true,
+        "title": "Send Us a Message",
+        "subtitle": "For general, academic, or campus visit enquiries, please complete the form below.",
+        "fields": {
+          "name": {
+            "isVisible": true,
+            "label": "Full Name *",
+            "placeholder": "Your name",
+            "errorMinLength": "Please enter your full name"
+          },
+          "phone": {
+            "isVisible": true,
+            "label": "Phone Number *",
+            "placeholder": "+91 98000 00000",
+            "errorInvalid": "Please enter a valid contact number"
+          },
+          "email": {
+            "isVisible": true,
+            "label": "Email Address *",
+            "placeholder": "you@example.com",
+            "errorInvalid": "Please enter a valid email address"
+          },
+          "subject": {
+            "isVisible": true,
+            "label": "Subject *",
+            "placeholder": "Subject of enquiry",
+            "errorMinLength": "Subject must be at least 3 characters"
+          },
+          "message": {
+            "isVisible": true,
+            "label": "Message *",
+            "placeholder": "How may the school office assist you?",
+            "errorMinLength": "Message must be at least 10 characters"
+          }
+        },
+        "submitButtonLabel": "Send Message",
+        "submittingLabel": "Sending...",
+        "success": {
+          "title": "Message Sent",
+          "description": "Thank you for writing to us. The school office will respond during official hours.",
+          "resetButtonLabel": "Send Another Message"
+        }
+      }
+    }
+  }
+}

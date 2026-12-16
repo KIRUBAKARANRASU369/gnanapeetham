@@ -31,6 +31,19 @@ export function setStoredAuth(user: unknown, tokens: unknown): void {
   localStorage.setItem(TOKEN_STORAGE_KEY, JSON.stringify(tokens));
 }
 
+export function setStoredUser(user: unknown): void {
+  localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+}
+
+export function getStoredTokens(): { accessToken?: string; expiresAt?: number } | null {
+  try {
+    const raw = localStorage.getItem(TOKEN_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as { accessToken?: string; expiresAt?: number }) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function getStoredUser<T>(): T | null {
   try {
     const raw = localStorage.getItem(USER_STORAGE_KEY);

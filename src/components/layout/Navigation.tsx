@@ -1,18 +1,9 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { cn } from '@/utils/cn';
-
-export const PUBLIC_NAV_ITEMS = [
-  { label: 'Home', to: '/' },
-  { label: 'About Us', to: '/about' },
-  { label: 'Academics', to: '/academics' },
-  { label: 'Admissions', to: '/admissions' },
-  { label: 'Facilities', to: '/facilities' },
-  { label: 'Campus Life', to: '/campus-life' },
-  { label: 'Gallery', to: '/gallery' },
-  { label: 'News & Events', to: '/news-events' },
-  { label: 'Contact', to: '/contact' },
-];
+import { usePageVisibility } from '@/hooks/usePageVisibility';
+import { useWebsiteContent } from '@/hooks/usePublicContent';
+import { websiteContentService } from '@/services/websiteContentService';
 
 interface NavigationProps {
   mobile?: boolean;
@@ -20,6 +11,13 @@ interface NavigationProps {
 }
 
 export const Navigation: React.FC<NavigationProps> = ({ mobile = false, onNavigate }) => {
+  const websiteContent = useWebsiteContent();
+  const { isMenuVisible } = usePageVisibility();
+
+  const visibleItems = websiteContentService
+    .getOrderedMenus(websiteContent)
+    .filter((item) => isMenuVisible(item.key));
+
   return (
     <nav
       aria-label={mobile ? 'Mobile navigation' : 'Primary navigation'}
@@ -27,11 +25,11 @@ export const Navigation: React.FC<NavigationProps> = ({ mobile = false, onNaviga
         mobile ? 'flex flex-col gap-1' : 'hidden items-center gap-0.5 xl:flex 2xl:gap-1.5'
       )}
     >
-      {PUBLIC_NAV_ITEMS.map((item) => (
+      {visibleItems.map((item) => (
         <NavLink
-          key={item.to}
-          to={item.to}
-          end={item.to === '/'}
+          key={item.key}
+          to={item.path}
+          end={item.path === '/'}
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
@@ -52,7 +50,7 @@ export const Navigation: React.FC<NavigationProps> = ({ mobile = false, onNaviga
             )
           }
         >
-          {item.label}
+          {item.title}
         </NavLink>
       ))}
     </nav>

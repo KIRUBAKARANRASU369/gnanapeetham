@@ -1,14 +1,23 @@
 import React from 'react';
 import { Calendar, ArrowRight, Pin } from 'lucide-react';
 import type { NewsItem } from '@/types';
+import type { ImageConfig, WebsiteNewsItem } from '@/types/websiteContent';
 import { formatDate } from '@/utils/formatters';
 
-interface NewsCardProps {
-  item: NewsItem;
-  onSelect?: (item: NewsItem) => void;
+export type NewsCardItem =
+  | (Omit<NewsItem, 'imageUrl'> & { imageUrl?: ImageConfig | string })
+  | WebsiteNewsItem
+  | NewsItem;
+
+interface NewsCardProps<T extends NewsCardItem> {
+  item: T;
+  onSelect?: (item: T) => void;
 }
 
-export const NewsCard: React.FC<NewsCardProps> = ({ item, onSelect }) => {
+export function NewsCard<T extends NewsCardItem>({
+  item,
+  onSelect,
+}: NewsCardProps<T>): React.ReactElement {
   return (
     <article className="card-academic-hover flex flex-col justify-between p-6">
       <div>
@@ -46,4 +55,4 @@ export const NewsCard: React.FC<NewsCardProps> = ({ item, onSelect }) => {
       )}
     </article>
   );
-};
+}

@@ -27,6 +27,15 @@
     outline: 2px solid #c5a15a;
     outline-offset: 2px;
   }
+
+  input[type='search']::-webkit-search-decoration,
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-results-button,
+  input[type='search']::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
 }
 
 @layer components {
@@ -114,4 +123,272 @@
       animation: none;
     }
   }
+}
+
+/* ============================================================================
+ * Portal Dark Theme Overrides (scoped to .srkm-portal & .srkm-portal-surface)
+ * Preserves exact brand identity (deep navy, warm gold, crisp ivory text).
+ * ============================================================================ */
+html.dark .srkm-portal,
+html.dark .srkm-portal-surface {
+  color-scheme: dark;
+  color: #dbe4f0;
+}
+
+html.dark .srkm-portal.bg-ivory,
+html.dark .srkm-portal .bg-ivory {
+  background-color: #0b1320;
+}
+
+html.dark .srkm-portal thead.bg-ivory,
+html.dark .srkm-portal-surface thead.bg-ivory,
+html.dark .srkm-portal thead.bg-ivory\/80 {
+  background-color: #162338;
+  box-shadow: inset 0 -1px 0 rgba(212, 223, 236, 0.14);
+}
+
+html.dark .srkm-portal th.bg-ivory,
+html.dark .srkm-portal-surface th.bg-ivory {
+  background-color: #162338;
+}
+
+html.dark .srkm-portal td.srkm-sticky-cell,
+html.dark .srkm-portal-surface td.srkm-sticky-cell {
+  background-color: #111d30;
+}
+
+html.dark .srkm-portal tbody tr.group\/row {
+  background-color: #111d30;
+}
+
+html.dark .srkm-portal tbody tr.group\/row:hover,
+html.dark .srkm-portal tbody tr.group\/row:hover > td,
+html.dark .srkm-portal tbody tr.group\/row:hover td.srkm-sticky-cell,
+html.dark .srkm-portal-surface tr.group\/row:hover,
+html.dark .srkm-portal-surface tr.group\/row:hover td.srkm-sticky-cell {
+  background-color: #18273f;
+}
+
+html.dark .srkm-portal .bg-ivory\/60,
+html.dark .srkm-portal .bg-ivory\/50,
+html.dark .srkm-portal .bg-ivory\/40,
+html.dark .srkm-portal .bg-ivory\/30 {
+  background-color: rgba(23, 37, 59, 0.72);
+}
+
+html.dark .srkm-portal .bg-white,
+html.dark .srkm-portal-surface.bg-white,
+html.dark .srkm-portal-surface .bg-white,
+html.dark .srkm-portal .card-academic,
+html.dark .srkm-portal-surface .card-academic {
+  background-color: #111d30;
+  border-color: rgba(212, 223, 236, 0.14);
+}
+
+html.dark .srkm-portal .hover\:bg-ivory:hover,
+html.dark .srkm-portal-surface .hover\:bg-ivory:hover,
+html.dark .srkm-portal .hover\:bg-ivory\/60:hover,
+html.dark .srkm-portal-surface .bg-ivory,
+html.dark .srkm-portal-surface .bg-ivory\/50,
+html.dark .srkm-portal-surface .bg-ivory\/60,
+html.dark .srkm-portal-surface .bg-ivory\/30 {
+  background-color: #18273f;
+}
+
+html.dark .srkm-portal .text-navy,
+html.dark .srkm-portal-surface .text-navy {
+  color: #edf2f8;
+}
+
+html.dark .srkm-portal .text-charcoal,
+html.dark .srkm-portal-surface .text-charcoal,
+html.dark .srkm-portal .text-charcoal-700,
+html.dark .srkm-portal-surface .text-charcoal-700 {
+  color: #d6e0ed;
+}
+
+html.dark .srkm-portal .text-charcoal-500,
+html.dark .srkm-portal .text-charcoal-600,
+html.dark .srkm-portal-surface .text-charcoal-500,
+html.dark .srkm-portal-surface .text-charcoal-600 {
+  color: #a6b5ca;
+}
+
+html.dark .srkm-portal .text-charcoal-400,
+html.dark .srkm-portal-surface .text-charcoal-400 {
+  color: #8496af;
+}
+
+html.dark .srkm-portal .text-gold-700,
+html.dark .srkm-portal-surface .text-gold-700 {
+  color: #e5c787;
+}
+
+html.dark .srkm-portal .bg-gold-50,
+html.dark .srkm-portal-surface .bg-gold-50,
+html.dark .srkm-portal .bg-gold-50\/40,
+html.dark .srkm-portal-surface .bg-gold-50\/40,
+html.dark .srkm-portal .bg-gold-50\/50,
+html.dark .srkm-portal-surface .bg-gold-50\/50,
+html.dark .srkm-portal-surface .bg-gold-50\/70 {
+  background-color: rgba(197, 161, 90, 0.14);
+}
+
+html.dark .srkm-portal .hover\:bg-gold-50:hover,
+html.dark .srkm-portal-surface .hover\:bg-gold-50:hover {
+  background-color: rgba(197, 161, 90, 0.2);
+}
+
+html.dark .srkm-portal .bg-navy-50,
+html.dark .srkm-portal-surface .bg-navy-50,
+html.dark .srkm-portal .bg-navy\/5 {
+  background-color: rgba(148, 179, 222, 0.14);
+}
+
+html.dark .srkm-portal .bg-forest-50,
+html.dark .srkm-portal-surface .bg-forest-50 {
+  background-color: rgba(49, 78, 65, 0.35);
+}
+
+html.dark .srkm-portal .text-forest,
+html.dark .srkm-portal-surface .text-forest {
+  color: #86d9b5;
+}
+
+html.dark .srkm-portal .bg-red-50,
+html.dark .srkm-portal-surface .bg-red-50,
+html.dark .srkm-portal .hover\:bg-red-50:hover,
+html.dark .srkm-portal-surface .hover\:bg-red-50:hover {
+  background-color: rgba(185, 28, 28, 0.22);
+}
+
+html.dark .srkm-portal .hover\:bg-red-100:hover,
+html.dark .srkm-portal-surface .hover\:bg-red-100:hover {
+  background-color: rgba(185, 28, 28, 0.34);
+}
+
+html.dark .srkm-portal .text-red-700,
+html.dark .srkm-portal-surface .text-red-700,
+html.dark .srkm-portal .text-red-600,
+html.dark .srkm-portal-surface .text-red-600,
+html.dark .srkm-portal .hover\:text-red-700:hover,
+html.dark .srkm-portal-surface .hover\:text-red-700:hover {
+  color: #fca5a5;
+}
+
+html.dark .srkm-portal .border-red-200,
+html.dark .srkm-portal .border-red-300,
+html.dark .srkm-portal-surface .border-red-200,
+html.dark .srkm-portal-surface .border-red-300 {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+html.dark .srkm-portal .bg-charcoal-200,
+html.dark .srkm-portal-surface .bg-charcoal-200 {
+  background-color: #2c3e5a;
+}
+
+html.dark .srkm-portal .border-navy\/10,
+html.dark .srkm-portal .border-navy\/15,
+html.dark .srkm-portal .border-navy\/20,
+html.dark .srkm-portal .divide-navy\/10 > :not([hidden]) ~ :not([hidden]),
+html.dark .srkm-portal .divide-navy\/5 > :not([hidden]) ~ :not([hidden]),
+html.dark .srkm-portal-surface.border-navy\/15,
+html.dark .srkm-portal-surface .border-navy\/10,
+html.dark .srkm-portal-surface .border-navy\/15,
+html.dark .srkm-portal-surface .border-navy\/20,
+html.dark .srkm-portal-surface .divide-navy\/10 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(212, 223, 236, 0.14);
+}
+
+html.dark .srkm-portal .input-academic,
+html.dark .srkm-portal-surface .input-academic,
+html.dark .srkm-portal-surface input[type='text'],
+html.dark .srkm-portal-surface input[type='password'],
+html.dark .srkm-portal-surface input[type='email'],
+html.dark .srkm-portal-surface input[type='tel'],
+html.dark .srkm-portal-surface textarea {
+  background-color: #0b1320;
+  border-color: rgba(212, 223, 236, 0.22);
+  color: #edf2f8;
+}
+
+html.dark .srkm-portal .input-academic::placeholder,
+html.dark .srkm-portal-surface .input-academic::placeholder {
+  color: #7b8da7;
+}
+
+html.dark .srkm-portal .label-academic,
+html.dark .srkm-portal-surface .label-academic {
+  color: #d6e2f2;
+}
+
+html.dark .srkm-portal .badge-navy,
+html.dark .srkm-portal-surface .badge-navy {
+  background-color: rgba(59, 89, 132, 0.35);
+  color: #dce7f6;
+}
+
+html.dark .srkm-portal .badge-gold,
+html.dark .srkm-portal-surface .badge-gold {
+  background-color: rgba(197, 161, 90, 0.16);
+  border-color: rgba(197, 161, 90, 0.4);
+  color: #e5c787;
+}
+
+html.dark .srkm-portal .badge-forest,
+html.dark .srkm-portal-surface .badge-forest {
+  background-color: rgba(49, 78, 65, 0.38);
+  color: #86d9b5;
+}
+
+html.dark .srkm-portal .btn-primary,
+html.dark .srkm-portal-surface .btn-primary {
+  background-color: #1f4475;
+  color: #ffffff;
+  border: 1px solid rgba(197, 161, 90, 0.35);
+}
+
+html.dark .srkm-portal .btn-primary:hover,
+html.dark .srkm-portal-surface .btn-primary:hover {
+  background-color: #27538e;
+}
+
+html.dark .srkm-portal .btn-outline-navy,
+html.dark .srkm-portal-surface .btn-outline-navy {
+  border-color: rgba(212, 223, 236, 0.28);
+  color: #e2eaf5;
+}
+
+html.dark .srkm-portal .btn-outline-navy:hover,
+html.dark .srkm-portal-surface .btn-outline-navy:hover {
+  background-color: #1f4475;
+  border-color: #c5a15a;
+  color: #ffffff;
+}
+
+html.dark .srkm-portal [role='combobox'],
+html.dark .srkm-portal-surface [role='combobox'] {
+  background-color: #0d1727;
+  border-color: rgba(212, 223, 236, 0.22);
+  color: #edf2f8;
+}
+
+html.dark .srkm-portal [role='combobox']:hover,
+html.dark .srkm-portal-surface [role='combobox']:hover {
+  border-color: rgba(197, 161, 90, 0.55);
+}
+
+html.dark .srkm-portal .recharts-cartesian-grid line {
+  stroke: rgba(212, 223, 236, 0.12);
+}
+
+html.dark .srkm-portal .recharts-text {
+  fill: #a6b5ca;
+}
+
+html.dark .srkm-portal .recharts-default-tooltip {
+  background-color: #111d30 !important;
+  border-color: rgba(212, 223, 236, 0.2) !important;
+  color: #edf2f8 !important;
 }

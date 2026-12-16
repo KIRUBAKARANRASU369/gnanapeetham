@@ -2,16 +2,19 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight } from 'lucide-react';
-import type { HeroBannerConfig } from '@/types';
+import type { HomeMenuConfig, ImageConfig } from '@/types/websiteContent';
+import { DynamicImage } from '@/components/common/DynamicImage';
+import { getImageSrc } from '@/utils/media';
 
 interface HeroBannerProps {
-  config: HeroBannerConfig;
+  config: HomeMenuConfig['hero'];
+  schoolName?: string;
 }
 
 const SLIDE_INTERVAL_MS = 5500;
 
-export const HeroBanner: React.FC<HeroBannerProps> = ({ config }) => {
-  const slides = useMemo(() => {
+export const HeroBanner: React.FC<HeroBannerProps> = ({ config, schoolName }) => {
+  const slides = useMemo<ImageConfig[]>(() => {
     const list =
       config.slides && config.slides.length > 0
         ? config.slides
@@ -42,7 +45,15 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ config }) => {
     return () => window.clearInterval(timer);
   }, [slides.length, isPaused, goNext]);
 
-  const activeImage = slides[currentIndex] ?? config.imageUrl;
+  const activeSlide = slides[currentIndex] ?? config.imageUrl;
+  const activeKey = `${getImageSrc(activeSlide)}-${currentIndex}`;
+  const defaultAlt = `${schoolName || 'Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)'} Campus view ${currentIndex + 1}`;
+  const showPrimary = config.primaryCta?.isVisible !== false;
+  const showSecondary = config.secondaryCta?.isVisible !== false;
+  const primaryLabel = config.primaryCta?.label ?? config.primaryCtaLabel;
+  const primaryPath = config.primaryCta?.path ?? config.primaryCtaPath;
+  const secondaryLabel = config.secondaryCta?.label ?? config.secondaryCtaLabel;
+  const secondaryPath = config.secondaryCta?.path ?? config.secondaryCtaPath;
 
   return (
     <section
@@ -53,10 +64,8 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ config }) => {
       {/* Floating / Crossfading Background Slides */}
       <div className="absolute inset-0">
         <AnimatePresence mode="sync">
-          <motion.img
-            key={`${activeImage}-${currentIndex}`}
-            src={activeImage}
-            alt={`Sri Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) Campus view ${currentIndex + 1}`}
+          <motion.div
+            key={activeKey}
             initial={{ opacity: 0, scale: 1.07 }}
             animate={{ opacity: 1, scale: 1.01 }}
             exit={{ opacity: 0 }}
@@ -64,10 +73,19 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ config }) => {
               opacity: { duration: 1.1, ease: 'easeInOut' },
               scale: { duration: 6.2, ease: 'easeOut' },
             }}
-            className="absolute inset-0 h-full w-full object-cover object-center"
-          />
+            className="absolute inset-0 h-full w-full"
+          >
+            <DynamicImage
+              image={activeSlide}
+              fallbackAlt={defaultAlt}
+              loading="eager"
+              containerClassName="h-full w-full"
+              imgClassName="h-full w-full object-cover object-center"
+              placeholderClassName="bg-navy-900 text-gold/70"
+            />
+          </motion.div>
         </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-900/90 via-navy-900/75 to-navy-900/45" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-900/90 via-navy-900/75 to-navy-900/45" />
       </div>
 
       {/* Hero Foreground Content */}
@@ -78,9 +96,11 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ config }) => {
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="max-w-3xl"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-navy-900/60 px-4 py-1.5 font-heading text-xs font-semibold uppercase tracking-[0.18em] text-gold-200 backdrop-blur-sm">
-            {config.badgeText}
-          </span>
+          {config.badgeVisible !== false && config.badgeText && (
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-navy-900/60 px-4 py-1.5 font-heading text-xs font-semibold uppercase tracking-[0.18em] text-gold-200 backdrop-blur-sm">
+              {config.badgeText}
+            </span>
+          )}
 
           <h1 className="mt-6 font-serif text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
             {config.heading}
@@ -90,16 +110,22 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ config }) => {
             {config.subheading}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Link to={config.primaryCtaPath} className="btn-gold">
-              <BookOpen className="h-4 w-4" />
-              {config.primaryCtaLabel}
-            </Link>
-            <Link to={config.secondaryCtaPath} className="btn-outline-light">
-              {config.secondaryCtaLabel}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+          {(showPrimary || showSecondary) && (
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              {showPrimary && (
+                <Link to={primaryPath} className="btn-gold">
+                  <BookOpen className="h-4 w-4" />
+                  {primaryLabel}
+                </Link>
+              )}
+              {showSecondary && (
+                <Link to={secondaryPath} className="btn-outline-light">
+                  {secondaryLabel}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              )}
+            </div>
+          )}
         </motion.div>
       </div>
 

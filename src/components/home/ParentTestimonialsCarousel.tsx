@@ -2,10 +2,22 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import { DynamicImage } from '@/components/common/DynamicImage';
 import type { TestimonialItem } from '@/types';
+import type { WebsiteTestimonialItem } from '@/types/websiteContent';
+import { normalizeImageConfig } from '@/utils/media';
+
+type TestimonialEntry = (TestimonialItem | WebsiteTestimonialItem) & {
+  isVisible?: boolean;
+};
 
 interface ParentTestimonialsCarouselProps {
-  testimonials: TestimonialItem[];
+  testimonials: TestimonialEntry[];
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  emptyTitle?: string;
+  emptyDescription?: string;
 }
 
 function getInitials(name: string): string {
@@ -21,8 +33,15 @@ function getInitials(name: string): string {
 
 export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProps> = ({
   testimonials,
+  eyebrow = 'Community Voices',
+  title = 'What Parents Say',
+  subtitle = 'Trusted by parents for a caring environment and meaningful learning.',
+  emptyTitle = 'Verified Parent Reflections Coming Soon',
+  emptyDescription = 'In keeping with our commitment to authenticity, only verified testimonials submitted by enrolled families and approved via the School Administration CMS are published here.',
 }) => {
-  const publishedTestimonials = testimonials.filter((t) => t.isPublished && t.isVerified);
+  const publishedTestimonials = testimonials.filter(
+    (t) => t.isPublished && t.isVerified && t.isVisible !== false
+  );
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -54,9 +73,9 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
     <section className="section-padding bg-ivory">
       <div className="container-academic">
         <SectionHeading
-          eyebrow="Community Voices"
-          title="What Parents Say"
-          subtitle="Trusted by parents for a caring environment and meaningful learning."
+          eyebrow={eyebrow}
+          title={title}
+          subtitle={subtitle}
           align="center"
         />
 
@@ -89,19 +108,34 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
                     >
                       {/* Profile Photograph */}
                       <div className="relative mb-5">
-                        {current.photoUrl ? (
-                          <img
-                            src={current.photoUrl}
-                            alt={current.authorName}
-                            className="h-24 w-24 rounded-full border-4 border-gold/50 object-cover object-top shadow-md"
-                          />
-                        ) : (
-                          <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-gold/50 bg-navy font-serif text-2xl font-bold text-gold-200 shadow-md">
-                            {getInitials(current.authorName)}
-                          </div>
-                        )}
+                        {(() => {
+                          const photoCfg = normalizeImageConfig(
+                            current.photoUrl,
+                            current.authorName
+                          );
+                          const showDynamicAvatar = Boolean(
+                            photoCfg &&
+                              (photoCfg.src ||
+                                photoCfg.showing === false ||
+                                (photoCfg.isImageTag && photoCfg.imageTagText.trim()))
+                          );
+                          return showDynamicAvatar ? (
+                            <DynamicImage
+                              image={current.photoUrl}
+                              fallbackAlt={current.authorName}
+                              containerClassName="h-24 w-24 rounded-full border-4 border-gold/50 shadow-md"
+                              imgClassName="h-full w-full object-cover object-top"
+                              placeholderClassName="rounded-full bg-navy/10 text-navy/60"
+                              placeholderIconClassName="h-8 w-8"
+                            />
+                          ) : (
+                            <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-gold/50 bg-navy font-serif text-2xl font-bold text-gold-200 shadow-md">
+                              {getInitials(current.authorName)}
+                            </div>
+                          );
+                        })()}
                         <span
-                          className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-gold text-navy-900 shadow-sm"
+                          className="absolute -bottom-1 -right-1 z-20 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-gold text-navy-900 shadow-sm"
                           aria-hidden="true"
                         >
                           <Quote className="h-3.5 w-3.5" />
@@ -198,13 +232,8 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
         ) : (
           <div className="card-academic mx-auto max-w-3xl border-dashed border-navy/20 bg-white p-8 text-center">
             <Quote className="mx-auto h-7 w-7 text-gold" />
-            <h3 className="mt-3 font-serif text-xl font-semibold text-navy">
-              Verified Parent Reflections Coming Soon
-            </h3>
-            <p className="mt-2 text-sm text-charcoal-500">
-              In keeping with our commitment to authenticity, only verified testimonials submitted
-              by enrolled families and approved via the School Administration CMS are published here.
-            </p>
+            <h3 className="mt-3 font-serif text-xl font-semibold text-navy">{emptyTitle}</h3>
+            <p className="mt-2 text-sm text-charcoal-500">{emptyDescription}</p>
           </div>
         )}
       </div>

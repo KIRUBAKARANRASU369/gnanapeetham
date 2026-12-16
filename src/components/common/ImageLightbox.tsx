@@ -1,21 +1,25 @@
 import React, { useEffect } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { GalleryPhoto } from '@/types';
+import type { WebsiteGalleryPhoto } from '@/types/websiteContent';
 import { formatDate } from '@/utils/formatters';
+import { DynamicImage } from './DynamicImage';
 
-interface ImageLightboxProps {
-  photo: GalleryPhoto | null;
-  photos: GalleryPhoto[];
+type LightboxPhoto = WebsiteGalleryPhoto | GalleryPhoto;
+
+interface ImageLightboxProps<T extends LightboxPhoto> {
+  photo: T | null;
+  photos: T[];
   onClose: () => void;
-  onSelect: (photo: GalleryPhoto) => void;
+  onSelect: (photo: T) => void;
 }
 
-export const ImageLightbox: React.FC<ImageLightboxProps> = ({
+export function ImageLightbox<T extends LightboxPhoto>({
   photo,
   photos,
   onClose,
   onSelect,
-}) => {
+}: ImageLightboxProps<T>): React.ReactElement | null {
   useEffect(() => {
     if (!photo) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -80,10 +84,13 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
         )}
 
         <div className="bg-navy-900">
-          <img
-            src={photo.imageUrl}
-            alt={photo.title}
-            className="mx-auto max-h-[70vh] w-full object-contain"
+          <DynamicImage
+            image={photo.imageUrl}
+            fallbackAlt={photo.title}
+            loading="eager"
+            containerClassName="mx-auto flex max-h-[70vh] w-full items-center justify-center bg-navy-900"
+            imgClassName="mx-auto max-h-[70vh] w-full object-contain"
+            placeholderClassName="h-[50vh] w-full bg-navy-900 text-gold/70"
           />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4 p-5">
@@ -97,4 +104,4 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
       </div>
     </div>
   );
-};
+}

@@ -1,4 +1,5 @@
 import type {
+  AcademicProgramsSectionConfig,
   AcademicWing,
   AdmissionEnquiryPayload,
   AdmissionEnquiryRecord,
@@ -13,23 +14,52 @@ import type {
   GalleryPhoto,
   GalleryVideo,
   NewsItem,
+  PagesContentConfig,
   PaginatedResponse,
   ParentFeedbackPayload,
+  SiteConfig,
   TestimonialItem,
 } from '@/types';
 import { isAnnouncementCurrentlyActive } from '@/utils/announcements';
+import { getImageSrc } from '@/utils/media';
 import { apiClient, IS_MOCK_API_ENABLED } from './apiClient';
-import { getMockDb, persistMockDb } from './mockStore';
+import { websiteContentService } from './websiteContentService';
 
-const wait = (ms = 140) => new Promise((r) => setTimeout(r, ms));
+const ADMISSION_ENQUIRIES_KEY = 'rkm_admission_enquiries_v1';
+const CONTACT_ENQUIRIES_KEY = 'rkm_contact_enquiries_v1';
+
+function appendStoredRecord<T>(storageKey: string, record: T): void {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    const list: T[] = raw ? (JSON.parse(raw) as T[]) : [];
+    list.unshift(record);
+    localStorage.setItem(storageKey, JSON.stringify(list));
+  } catch {
+    // Ignore localStorage quota or parse errors
+  }
+}
 
 export const publicService = {
+  async getSiteConfig(): Promise<SiteConfig> {
+    if (IS_MOCK_API_ENABLED) {
+      return websiteContentService.toSiteConfig();
+    }
+    const { data } = await apiClient.get<SiteConfig>('/public/cms/site');
+    return data;
+  },
+
   async getActiveAnnouncements(): Promise<AnnouncementItem[]> {
     const now = new Date();
     if (IS_MOCK_API_ENABLED) {
-      await wait();
-      return getMockDb()
-        .announcements.filter((item) => isAnnouncementCurrentlyActive(item, now))
+      const content = websiteContentService.getContent();
+      if (content.menu.home.announcements.isVisible === false) {
+        return [];
+      }
+      const announcements = content.menu.home.announcements.items.filter(
+        (item) => item.isVisible !== false
+      );
+      return announcements
+        .filter((item) => isAnnouncementCurrentlyActive(item, now))
         .sort((a, b) => b.publish_date.localeCompare(a.publish_date));
     }
     const { data } = await apiClient.get<
@@ -47,17 +77,33 @@ export const publicService = {
 
   async getHomeContent(): Promise<CmsHomeContent> {
     if (IS_MOCK_API_ENABLED) {
-      await wait();
-      return structuredClone(getMockDb().cmsHome);
+      return websiteContentService.toCmsHomeContent();
     }
     const { data } = await apiClient.get<CmsHomeContent>('/public/cms/home');
     return data;
   },
 
+  async getAcademicPrograms(): Promise<AcademicProgramsSectionConfig> {
+    if (IS_MOCK_API_ENABLED) {
+      return websiteContentService.toAcademicProgramsConfig();
+    }
+    const { data } = await apiClient.get<AcademicProgramsSectionConfig>(
+      '/public/academics/programs'
+    );
+    return data;
+  },
+
+  async getPagesContent(): Promise<PagesContentConfig> {
+    if (IS_MOCK_API_ENABLED) {
+      return websiteContentService.toPagesContentConfig();
+    }
+    const { data } = await apiClient.get<PagesContentConfig>('/public/cms/pages');
+    return data;
+  },
+
   async getAcademicWings(): Promise<AcademicWing[]> {
     if (IS_MOCK_API_ENABLED) {
-      await wait();
-      return [...getMockDb().academicWings];
+      return websiteContentService.toAcademicWings();
     }
     const { data } = await apiClient.get<AcademicWing[]>('/public/academics/wings');
     return data;
@@ -65,9 +111,8 @@ export const publicService = {
 
   async getFacilities(includeUnavailable = false): Promise<FacilityItem[]> {
     if (IS_MOCK_API_ENABLED) {
-      await wait();
-      const all = getMockDb().facilities;
-      return includeUnavailable ? [...all] : all.filter((f) => f.isAvailable);
+      const all = websiteContentService.toFacilities();
+      return includeUnavailable ? all : all.filter((f) => f.isAvailable);
     }
     const { data } = await apiClient.get<FacilityItem[]>('/public/facilities', {
       params: { includeUnavailable },
@@ -83,10 +128,10 @@ export const publicService = {
     includeDrafts?: boolean;
   }): Promise<PaginatedResponse<NewsItem>> {
     if (IS_MOCK_API_ENABLED) {
-      await wait();
+      const allNews = websiteContentService.toNews();
       let items = params?.includeDrafts
-        ? [...getMockDb().news]
-        : getMockDb().news.filter((n) => n.isPublished);
+        ? allNews
+        : allNews.filter((n) => n.isPublished);
       if (params?.category && params.category !== 'All') {
         items = items.filter((n) => n.category === params.category);
       }
@@ -119,10 +164,10 @@ export const publicService = {
     includeDrafts?: boolean;
   }): Promise<PaginatedResponse<EventItem>> {
     if (IS_MOCK_API_ENABLED) {
-      await wait();
+      const allEvents = websiteContentService.toEvents();
       let items = params?.includeDrafts
-        ? [...getMockDb().events]
-        : getMockDb().events.filter((e) => e.isPublished);
+        ? allEvents
+        : allEvents.filter((e) => e.isPublished);
       if (params?.category && params.category !== 'All') {
         items = items.filter((e) => e.category === params.category);
       }
@@ -149,10 +194,16 @@ export const publicService = {
     return data;
   },
 
-  async getCirculars(params?: { audience?: string; search?: string }): Promise<CircularItem[]> {
+  async getCirculars(params?: {
+    audience?: string;
+    search?: string;
+    includeUnpublished?: boolean;
+  }): Promise<CircularItem[]> {
     if (IS_MOCK_API_ENABLED) {
-      await wait();
-      let items = [...getMockDb().circulars];
+      let items = websiteContentService.toCirculars();
+      if (!params?.includeUnpublished) {
+        items = items.filter((c) => c.isPublished !== false);
+      }
       if (params?.audience && params.audience !== 'All') {
         items = items.filter((c) => c.audience === params.audience || c.audience === 'All');
       }
@@ -169,18 +220,34 @@ export const publicService = {
     return data;
   },
 
-  async getGallery(): Promise<{
+  async getGallery(includeHidden = false): Promise<{
     albums: GalleryAlbum[];
     photos: GalleryPhoto[];
     videos: GalleryVideo[];
   }> {
     if (IS_MOCK_API_ENABLED) {
-      await wait();
-      const db = getMockDb();
+      const g = websiteContentService.toGallery();
+      if (includeHidden) {
+        const raw = websiteContentService.getContent().menu.gallery;
+        return {
+          albums: raw.albums.items.map((album) => ({
+            ...album,
+            coverUrl: getImageSrc(album.coverUrl),
+          })),
+          photos: raw.photos.items.map((photo) => ({
+            ...photo,
+            imageUrl: getImageSrc(photo.imageUrl),
+          })),
+          videos: raw.videos.items.map((video) => ({
+            ...video,
+            thumbnailUrl: getImageSrc(video.thumbnailUrl),
+          })),
+        };
+      }
       return {
-        albums: [...db.albums],
-        photos: [...db.photos],
-        videos: [...db.videos],
+        albums: g.albums,
+        photos: g.photos.filter((p) => p.isVisible !== false),
+        videos: g.videos.filter((v) => v.isVisible !== false),
       };
     }
     const { data } = await apiClient.get<{
@@ -193,8 +260,6 @@ export const publicService = {
 
   async submitAdmissionEnquiry(payload: AdmissionEnquiryPayload): Promise<AdmissionEnquiryRecord> {
     if (IS_MOCK_API_ENABLED) {
-      await wait(240);
-      const db = getMockDb();
       const record: AdmissionEnquiryRecord = {
         ...payload,
         id: `adm-${Date.now()}`,
@@ -202,8 +267,7 @@ export const publicService = {
         status: 'NEW',
         submittedAt: new Date().toISOString(),
       };
-      db.admissionEnquiries.unshift(record);
-      persistMockDb();
+      appendStoredRecord(ADMISSION_ENQUIRIES_KEY, record);
       return record;
     }
     const { data } = await apiClient.post<AdmissionEnquiryRecord>(
@@ -215,16 +279,13 @@ export const publicService = {
 
   async submitContactEnquiry(payload: ContactEnquiryPayload): Promise<ContactEnquiryRecord> {
     if (IS_MOCK_API_ENABLED) {
-      await wait(220);
-      const db = getMockDb();
       const record: ContactEnquiryRecord = {
         ...payload,
         id: `cnt-${Date.now()}`,
         status: 'OPEN',
         submittedAt: new Date().toISOString(),
       };
-      db.contactEnquiries.unshift(record);
-      persistMockDb();
+      appendStoredRecord(CONTACT_ENQUIRIES_KEY, record);
       return record;
     }
     const { data } = await apiClient.post<ContactEnquiryRecord>('/public/contact', payload);
@@ -233,8 +294,7 @@ export const publicService = {
 
   async submitParentFeedback(payload: ParentFeedbackPayload): Promise<TestimonialItem> {
     if (IS_MOCK_API_ENABLED) {
-      await wait(200);
-      const db = getMockDb();
+      const testimonials = websiteContentService.toTestimonials();
       const gradeLabel = payload.studentGrade.trim();
       const relation = gradeLabel
         ? gradeLabel.toLowerCase().includes('parent')
@@ -254,8 +314,8 @@ export const publicService = {
         submittedByParentId: payload.submittedByParentId,
         submittedAt: new Date().toISOString(),
       };
-      db.cmsHome.testimonials.unshift(item);
-      persistMockDb();
+      testimonials.unshift(item);
+      websiteContentService.saveTestimonials(testimonials);
       return { ...item };
     }
     const { data } = await apiClient.post<TestimonialItem>('/public/testimonials/feedback', payload);

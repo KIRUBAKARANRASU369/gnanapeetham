@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Megaphone } from 'lucide-react';
-import { useActiveAnnouncements } from '@/hooks/usePublicContent';
+import { useActiveAnnouncements, useWebsiteContent } from '@/hooks/usePublicContent';
+import { usePageVisibility } from '@/hooks/usePageVisibility';
 import type { AnnouncementItem } from '@/types';
 
 const renderTickerContent = (item: AnnouncementItem) => (
@@ -51,9 +52,18 @@ const TickerItem: React.FC<{ item: AnnouncementItem }> = ({ item }) => {
 
 export const AnnouncementTicker: React.FC = () => {
   const { data: activeAnnouncements = [], isLoading, isError } = useActiveAnnouncements();
+  const websiteContent = useWebsiteContent();
+  const { isSectionVisible } = usePageVisibility();
 
-  // Strictly render nothing while loading, on error, or when zero active announcements exist
-  if (isLoading || isError || activeAnnouncements.length === 0) {
+  const tickerConfig = websiteContent.menu.home.announcements;
+
+  // Strictly render nothing while loading, on error, hidden by visibility, or when zero active announcements exist
+  if (
+    isLoading ||
+    isError ||
+    !isSectionVisible('home', 'announcements') ||
+    activeAnnouncements.length === 0
+  ) {
     return null;
   }
 
@@ -67,8 +77,8 @@ export const AnnouncementTicker: React.FC = () => {
       <div className="container-academic flex items-center gap-3 py-2">
         <div className="inline-flex shrink-0 items-center gap-1.5 rounded bg-gold px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider text-navy-900 shadow-sm">
           <Megaphone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span className="hidden sm:inline">Announcements</span>
-          <span className="sm:hidden">Notice</span>
+          <span className="hidden sm:inline">{tickerConfig.badgeLabel}</span>
+          <span className="sm:hidden">{tickerConfig.mobileBadgeLabel}</span>
         </div>
 
         <div className="group relative flex-1 overflow-hidden">

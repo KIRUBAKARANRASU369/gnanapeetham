@@ -1,6 +1,6 @@
-# Sri Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) — Frontend Application
+# Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) — Frontend Application
 
-A complete, responsive, production-oriented React + TypeScript frontend application for **Sri Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)**, featuring a Classic Premium Academic public website, Website CMS, authentication flows, and role-based dashboards for Super Admin, School Admin, Principal, Teachers, Students, and Parents.
+A complete, responsive, production-oriented React + TypeScript frontend application for **Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)**, featuring a Classic Premium Academic public website, Website CMS, authentication flows, and role-based dashboards for Super Admin, School Admin, Principal, Teachers, Students, and Parents.
 
 ## Technology Stack
 

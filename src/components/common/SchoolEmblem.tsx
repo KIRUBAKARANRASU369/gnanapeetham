@@ -39,11 +39,19 @@ export const SchoolEmblem: React.FC<SchoolEmblemProps> = ({
   };
 
   return (
+<<<<<<< HEAD
     <DynamicImage
       image={effectiveImage}
       fallbackAlt={defaultAlt}
       containerClassName={cn(
         'h-12 w-12 shrink-0',
+=======
+    <img
+      src={schoolLogo}
+      alt="Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) Emblem"
+      className={cn(
+        'h-12 w-12 object-contain',
+>>>>>>> origin/main
         onDark && 'rounded-full bg-white p-0.5 shadow-sm ring-1 ring-gold/40',
         className
       )}

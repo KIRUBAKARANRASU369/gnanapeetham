@@ -103,6 +103,7 @@ export const HomePage: React.FC = () => {
       )}
 
       {/* 5. Welcome Message */}
+<<<<<<< HEAD
       {isSectionVisible('home', 'welcome') && (
         <section className="section-padding bg-white">
           <div className="container-academic grid items-center gap-12 lg:grid-cols-12">
@@ -110,6 +111,272 @@ export const HomePage: React.FC = () => {
               <SectionHeading
                 eyebrow={home.about.eyebrow}
                 title={home.about.welcomeTitle}
+=======
+      <section className="section-padding bg-white">
+        <div className="container-academic grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <SectionHeading
+              eyebrow="Welcome to Our Campus"
+              title={cms.welcomeTitle}
+            />
+            <div className="space-y-4 text-base leading-relaxed text-charcoal-500">
+              {cms.welcomeBody.map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link to="/about" className="btn-primary">
+                Our Heritage & Philosophy
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link to="/academics" className="btn-outline-navy">
+                Academic Overview
+              </Link>
+            </div>
+          </div>
+
+          {/* 7. About the School Summary Card */}
+          <div className="lg:col-span-5">
+            <div className="card-academic border-gold/40 bg-ivory p-8">
+              <span className="badge-gold">About the Institution</span>
+              <h3 className="mt-4 font-serif text-2xl font-semibold text-navy">
+                Rooted in Values, Prepared for the Future
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-charcoal-500">
+                {cms.aboutSummary}
+              </p>
+              <ul className="mt-6 space-y-3 border-t border-navy/10 pt-5 text-sm text-navy">
+                {cms.coreValues.slice(0, 4).map((val) => (
+                  <li key={val.title} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-700" />
+                    <span>
+                      <strong className="font-semibold">{val.title}:</strong>{' '}
+                      <span className="text-charcoal-500">{val.description}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Principal's Message */}
+      <section className="section-padding bg-ivory">
+        <div className="container-academic">
+          <div className="card-academic overflow-hidden border-navy/15 bg-white">
+            <div className="grid lg:grid-cols-12">
+              <div className="flex flex-col justify-between bg-navy p-8 text-white lg:col-span-4 lg:p-10">
+                <div>
+                  <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+                    From the Principal’s Desk
+                  </span>
+                  <h2 className="mt-3 font-serif text-3xl font-semibold text-white">
+                    Principal’s Message
+                  </h2>
+                  <div className="mt-4 h-0.5 w-14 bg-gold" />
+                </div>
+
+                <div className="mt-8 border-t border-white/15 pt-6">
+                  <p className="font-serif text-lg font-semibold text-gold-200">
+                    {cms.principalMessage.name}
+                  </p>
+                  <p className="mt-1 text-xs text-ivory/80">
+                    {cms.principalMessage.designation}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-8 lg:col-span-8 lg:p-10">
+                <blockquote className="rounded-lg border-l-4 border-gold bg-ivory p-5 font-serif text-base italic leading-relaxed text-navy">
+                  {cms.principalMessage.quote}
+                </blockquote>
+                <div className="mt-6 space-y-4 text-sm leading-relaxed text-charcoal-500 sm:text-base">
+                  {cms.principalMessage.messageParagraphs.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Vision & Mission */}
+      <section className="section-padding bg-forest text-white">
+        <div className="container-academic">
+          <SectionHeading
+            eyebrow="Institutional Direction"
+            title="Vision & Mission"
+            align="center"
+            light
+          />
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="rounded-xl border border-gold/30 bg-white/5 p-8 backdrop-blur-sm lg:col-span-5">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-gold/20 text-gold">
+                <Compass className="h-6 w-6" />
+              </div>
+              <h3 className="font-serif text-2xl font-semibold text-gold-200">Our Vision</h3>
+              <p className="mt-4 text-base leading-relaxed text-ivory/90">{cms.vision}</p>
+            </div>
+
+            <div className="rounded-xl border border-white/15 bg-white/5 p-8 backdrop-blur-sm lg:col-span-7">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-gold/20 text-gold">
+                <Sparkles className="h-6 w-6" />
+              </div>
+              <h3 className="font-serif text-2xl font-semibold text-gold-200">Our Mission</h3>
+              <ul className="mt-4 space-y-3">
+                {cms.mission.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-sm leading-relaxed text-ivory/90 sm:text-base">
+                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-gold" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Our Inspiration */}
+      <section className="section-padding bg-white">
+        <div className="container-academic">
+          <SectionHeading
+            eyebrow="Spiritual & Ethical Heritage"
+            title="Our Inspiration"
+            subtitle="The timeless ideals of Sri Ramakrishna, Holy Mother Sri Sarada Devi, and Swami Vivekananda illuminate every aspect of school life."
+            align="center"
+          />
+          <div className="grid gap-8 md:grid-cols-3">
+            {cms.inspirations.map((fig) => (
+              <div
+                key={fig.id}
+                className="card-academic flex flex-col border-t-4 border-t-gold bg-ivory/60 p-7 text-center"
+              >
+                {fig.imageUrl && (
+                  <div className="mx-auto mb-5 aspect-[4/5] w-full max-w-[230px] overflow-hidden rounded-xl border border-gold/35 bg-white p-1.5 shadow-sm">
+                    <img
+                      src={fig.imageUrl}
+                      alt={fig.name}
+                      className="h-full w-full rounded-lg object-cover object-top"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <div>
+                  <p className="font-heading text-xs font-semibold uppercase tracking-wider text-gold-700">
+                    {fig.epithet}
+                  </p>
+                  <h3 className="mt-2 font-serif text-2xl font-semibold text-navy">{fig.name}</h3>
+                  <blockquote className="mt-4 font-serif text-base italic text-navy/90">
+                    {fig.quote}
+                  </blockquote>
+                  <p className="mt-3 text-sm leading-relaxed text-charcoal-500">
+                    {fig.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. Academic Programs (Interactive Tabs) */}
+      <AcademicProgramsSection />
+
+      {/* 11. Academic Excellence */}
+      <section className="section-padding bg-white">
+        <div className="container-academic">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading
+              eyebrow="CBSE Educational Pathway"
+              title="Academic Excellence"
+              subtitle="Structured learning stages aligned with NCERT & CBSE pedagogy. Confirmed grade intake is published per official school circulars."
+              className="mb-8"
+            />
+            <Link to="/academics" className="btn-outline-navy mb-8">
+              Explore Curriculum
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {wings.map((wing) => (
+              <ContentCard
+                key={wing.id}
+                title={wing.title}
+                subtitle={wing.subtitle}
+                description={wing.description}
+                icon={<GraduationCap className="h-5 w-5" />}
+                footer={
+                  <p className="text-xs font-medium text-gold-700">{wing.statusNote}</p>
+                }
+              >
+                <ul className="space-y-2 text-xs text-charcoal-500">
+                  {wing.highlights.map((h) => (
+                    <li key={h} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </ContentCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 12. Why Choose Our School */}
+      <section className="section-padding bg-ivory">
+        <div className="container-academic">
+          <SectionHeading
+            eyebrow="Distinctive Strengths"
+            title="Why Choose Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)?"
+            align="center"
+          />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {cms.whyChooseUs.map((item, idx) => (
+              <div key={item.title} className="card-academic p-6">
+                <span className="font-serif text-3xl font-bold text-gold">
+                  0{idx + 1}
+                </span>
+                <h3 className="mt-3 font-serif text-xl font-semibold text-navy">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal-500">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 13. Facilities and Infrastructure */}
+      <section className="section-padding bg-white">
+        <div className="container-academic">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading
+              eyebrow="Learning Environment"
+              title="Facilities & Infrastructure"
+              subtitle="Purpose-built spaces verified and maintained by school administration."
+              className="mb-8"
+            />
+            <Link to="/facilities" className="btn-outline-navy mb-8">
+              View All Facilities
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {facilities.slice(0, 4).map((fac) => (
+              <ContentCard
+                key={fac.id}
+                title={fac.title}
+                subtitle={fac.category}
+                description={fac.description}
+                imageUrl={fac.imageUrl}
+                icon={!fac.imageUrl ? <Building2 className="h-5 w-5" /> : undefined}
+>>>>>>> origin/main
               />
               <div className="space-y-4 text-base leading-relaxed text-charcoal-500">
                 {home.about.welcomeBody.map((para, idx) => (

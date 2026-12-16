@@ -798,7 +798,7 @@ export const HomePage: React.FC = () => {
               {selectedEvent.title}
             </h2>
             <p className="mt-2 text-xs font-medium text-gold-700">
-              {formatDate(selectedEvent.date)} ΓÇó {selectedEvent.time} ΓÇó {selectedEvent.venue}
+              {formatDate(selectedEvent.date)} • {selectedEvent.time} • {selectedEvent.venue}
             </p>
             <p className="mt-4 text-sm leading-relaxed text-charcoal-500 sm:text-base">
               {selectedEvent.description}

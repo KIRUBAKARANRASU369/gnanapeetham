@@ -121,13 +121,35 @@ export function getDefaultWebsiteContent(): WebsiteContentJson {
 
 let cachedContent: WebsiteContentJson | null = null;
 
+function deepMergeDefaults<T>(defaults: T, override: unknown): T {
+  if (override === undefined || override === null) return structuredClone(defaults);
+  if (Array.isArray(defaults)) {
+    return Array.isArray(override) ? (structuredClone(override) as T) : structuredClone(defaults);
+  }
+  if (typeof defaults === 'object' && defaults !== null) {
+    if (typeof override !== 'object' || Array.isArray(override)) {
+      return structuredClone(defaults);
+    }
+    const result = structuredClone(defaults) as Record<string, unknown>;
+    for (const [k, v] of Object.entries(override as Record<string, unknown>)) {
+      if (k in result) {
+        result[k] = deepMergeDefaults(result[k], v);
+      } else {
+        result[k] = structuredClone(v);
+      }
+    }
+    return result as T;
+  }
+  return typeof override === typeof defaults ? (override as T) : defaults;
+}
+
 function readOverride(): WebsiteContentJson | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<WebsiteContentJson>;
     if (parsed && typeof parsed === 'object' && parsed.menu) {
-      return parsed as WebsiteContentJson;
+      return deepMergeDefaults(getDefaultWebsiteContent(), parsed);
     }
     return null;
   } catch {

@@ -1867,8 +1867,8 @@
         "isVisible": true,
         "title": "Campus Map",
         "directionsLabel": "Directions",
-        "mapEmbedUrl": "https://maps.google.com/maps?q=Pazhaveri+Village,+Thirumukkudal,+Uthiramerur+Taluk,+Kanchipuram+District,+Tamil+Nadu+631606,+India&output=embed",
-        "mapDirectionsUrl": "https://www.google.com/maps/search/?api=1&query=Pazhaveri+Village,+Thirumukkudal,+Uthiramerur+Taluk,+Kanchipuram+District,+Tamil+Nadu+631606,+India"
+        "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3891!2d79.8714294!3d12.7569551!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52e5e3dc7e8105%3A0xed0cede2015e4377!2sRamakrishna%20Mission%2C%20Thirumukkudal!5e0!3m2!1sen!2sin!4v1700000000000",
+        "mapDirectionsUrl": "https://maps.app.goo.gl/Bbz12zHZcdknssV4A"
       },
       "contactForm": {
         "isVisible": true,

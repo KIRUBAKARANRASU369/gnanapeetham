@@ -134,18 +134,8 @@ export const AdmissionForm: React.FC = () => {
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-forest text-white">
           <CheckCircle2 className="h-7 w-7" />
         </div>
-<<<<<<< HEAD
         <h3 className="font-serif text-2xl font-semibold text-navy">{formCopy.success.title}</h3>
         <p className="mt-2 text-sm text-charcoal-500">{successText}</p>
-=======
-        <h3 className="font-serif text-2xl font-semibold text-navy">
-          Admission Enquiry Received
-        </h3>
-        <p className="mt-2 text-sm text-charcoal-500">
-          Thank you for your interest in Ramakrishna Mission Vivekananda Jnanapeetham (CBSE). Our Admissions
-          Office will review your enquiry and reach out shortly.
-        </p>
->>>>>>> origin/main
         <div className="mx-auto mt-5 max-w-sm rounded-lg border border-gold/40 bg-white px-4 py-3">
           <p className="font-heading text-xs uppercase tracking-wider text-charcoal-400">
             {formCopy.success.referenceLabel}

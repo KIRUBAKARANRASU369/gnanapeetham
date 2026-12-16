@@ -39,11 +39,7 @@ export const Footer: React.FC = () => {
               />
               <div>
                 <h3 className="font-serif text-base font-bold text-white">
-<<<<<<< HEAD
                   {branding.shortTitle}
-=======
-                  Ramakrishna Mission
->>>>>>> origin/main
                 </h3>
                 <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-gold">
                   {branding.subtitle}
@@ -143,11 +139,7 @@ export const Footer: React.FC = () => {
       <div className="border-t border-white/10 bg-navy-950/30 py-5">
         <div className="container-academic flex flex-col items-center justify-between gap-3 text-xs text-ivory/65 sm:flex-row">
           <p>
-<<<<<<< HEAD
             © {new Date().getFullYear()} {branding.copyrightText}
-=======
-            © {new Date().getFullYear()} Ramakrishna Mission Vivekananda Jnanapeetham (CBSE). All rights reserved.
->>>>>>> origin/main
           </p>
           <p className="font-heading tracking-wide text-gold-200">
             {branding.motto}

@@ -64,15 +64,8 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ config, schoolName }) =>
       {/* Floating / Crossfading Background Slides */}
       <div className="absolute inset-0">
         <AnimatePresence mode="sync">
-<<<<<<< HEAD
           <motion.div
             key={activeKey}
-=======
-          <motion.img
-            key={`${activeImage}-${currentIndex}`}
-            src={activeImage}
-            alt={`Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) Campus view ${currentIndex + 1}`}
->>>>>>> origin/main
             initial={{ opacity: 0, scale: 1.07 }}
             animate={{ opacity: 1, scale: 1.01 }}
             exit={{ opacity: 0 }}

@@ -26,7 +26,6 @@ export const AdmissionsPage: React.FC = () => {
 
   return (
     <div>
-<<<<<<< HEAD
       {isSectionVisible('admissions', 'banner') && (
         <section className="bg-navy py-16 text-white">
           <div className="container-academic">
@@ -42,19 +41,6 @@ export const AdmissionsPage: React.FC = () => {
           </div>
         </section>
       )}
-=======
-      <section className="bg-navy py-16 text-white">
-        <div className="container-academic">
-          <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-            Admissions
-          </span>
-          <h1 className="mt-3 font-serif text-4xl font-bold md:text-5xl">
-            Join Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)
-          </h1>
-          <p className="mt-4 max-w-2xl text-base text-ivory/85">{cms.admissionBannerNote}</p>
-        </div>
-      </section>
->>>>>>> origin/main
 
       {/* Procedure */}
       {isSectionVisible('admissions', 'procedure') && steps.length > 0 && (

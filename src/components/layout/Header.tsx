@@ -20,7 +20,6 @@ export const Header: React.FC = () => {
     <header className="sticky top-0 z-40 border-b border-navy/10 bg-white/95 shadow-sm backdrop-blur-md">
       <UtilityBar />
       <div className="container-academic flex h-20 items-center justify-between gap-4">
-<<<<<<< HEAD
         {branding.isVisible !== false && (
           <Link
             to="/"
@@ -43,23 +42,6 @@ export const Header: React.FC = () => {
             </div>
           </Link>
         )}
-=======
-        <Link
-          to="/"
-          className="flex shrink-0 items-center gap-3.5 whitespace-nowrap focus-visible:rounded-md"
-          onClick={() => setMobileOpen(false)}
-        >
-          <SchoolEmblem className="h-11 w-11 shrink-0 sm:h-12 sm:w-12" />
-          <div>
-            <span className="block font-serif text-base font-bold leading-tight text-navy sm:text-lg">
-              Ramakrishna Mission
-            </span>
-            <span className="block font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-700">
-              Vivekananda Jnanapeetham (CBSE)
-            </span>
-          </div>
-        </Link>
->>>>>>> origin/main
 
         <Navigation />
 
@@ -81,7 +63,6 @@ export const Header: React.FC = () => {
       {mobileOpen && (
         <div className="border-t border-navy/10 bg-white px-4 py-4 shadow-lg xl:hidden">
           <Navigation mobile onNavigate={() => setMobileOpen(false)} />
-<<<<<<< HEAD
           {showMobileCta && (
             <div className="mt-4 flex flex-col gap-2 border-t border-navy/10 pt-4">
               <Link
@@ -93,24 +74,6 @@ export const Header: React.FC = () => {
               </Link>
             </div>
           )}
-=======
-          <div className="mt-4 flex flex-col gap-2 border-t border-navy/10 pt-4">
-            <Link
-              to="/admissions"
-              onClick={() => setMobileOpen(false)}
-              className="btn-gold w-full text-center"
-            >
-              Admissions Enquiry
-            </Link>
-            <Link
-              to={isAuthenticated && user && null ? getDashboardEntryPath(user.role) : '/'}
-              // onClick={() => setMobileOpen(false)}
-              className="btn-outline-navy w-full text-center"
-            >
-              {isAuthenticated ? 'Go to Dashboard' : 'Portal Login'}
-            </Link>
-          </div>
->>>>>>> origin/main
         </div>
       )}
     </header>

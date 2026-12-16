@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-<<<<<<< HEAD
 import { Mail, Phone } from 'lucide-react';
 import { useWebsiteContent } from '@/hooks/usePublicContent';
 import { usePageVisibility } from '@/hooks/usePageVisibility';
@@ -9,17 +8,6 @@ import { DynamicSocialLinks } from '@/components/common/DynamicSocialLinks';
 export const UtilityBar: React.FC = () => {
   const websiteContent = useWebsiteContent();
   const { isMenuVisible } = usePageVisibility();
-=======
-import { Mail, Phone,  } from 'lucide-react';
-// import { useAuth } from '@/contexts/AuthContext';
-import { useHomeContent } from '@/hooks/usePublicContent';
-import { SocialLinksBar } from '@/components/common/SocialLinksBar';
-// import { getDashboardEntryPath } from '@/utils/rbac';
-
-export const UtilityBar: React.FC = () => {
-  // const { isAuthenticated, user } = useAuth();
-  const { data: cms } = useHomeContent();
->>>>>>> origin/main
 
   const contact = websiteContent.menu.contact.contactDetails;
   const socialLinks = websiteContent.menu.home.branding.socialLinks;
@@ -50,7 +38,6 @@ export const UtilityBar: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-4 font-heading text-[11px] font-medium uppercase tracking-wider">
-<<<<<<< HEAD
           {showSocials && (
             <DynamicSocialLinks
               links={socialLinks}
@@ -66,39 +53,8 @@ export const UtilityBar: React.FC = () => {
           {showCta && (
             <Link to={cta.path} className="text-gold-200 transition-colors hover:text-white">
               {cta.label}
-=======
-          <SocialLinksBar
-            links={cms?.contact.socialLinks}
-            variant="compact"
-            className="hidden md:flex"
-          />
-          <span className="hidden text-white/25 md:inline" aria-hidden="true">
-            |
-          </span>
-          <Link to="/admissions" className="text-gold-200 transition-colors hover:text-white">
-            Admissions Enquiry
-          </Link>
-          {/* <span className="text-white/25" aria-hidden="true">
-            |
-          </span>
-          {isAuthenticated && user ? (
-            <Link
-              to={getDashboardEntryPath(user.role)}
-              className="inline-flex items-center gap-1.5 text-white transition-colors hover:text-gold"
-            >
-              <LayoutDashboard className="h-3.5 w-3.5 text-gold" />
-              <span>My Portal ({user.fullName.split(' ')[0]})</span>
             </Link>
-          ) : (
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-1.5 text-white transition-colors hover:text-gold"
-            >
-              <LogIn className="h-3.5 w-3.5 text-gold" />
-              <span>Portal Login</span>
->>>>>>> origin/main
-            </Link>
-          )} */}
+          )}
         </div>
       </div>
     </div>

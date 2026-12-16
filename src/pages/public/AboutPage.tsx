@@ -44,7 +44,6 @@ export const AboutPage: React.FC = () => {
       )}
 
       {/* About & Institutional History */}
-<<<<<<< HEAD
       {isSectionVisible('about', 'introduction') && (
         <section className="section-padding bg-white">
           <div className="container-academic grid gap-12 lg:grid-cols-12">
@@ -60,34 +59,6 @@ export const AboutPage: React.FC = () => {
               ))}
               <p className="text-base leading-relaxed text-charcoal-500">
                 {home.about.summaryCard.aboutSummary}
-=======
-      <section className="section-padding bg-white">
-        <div className="container-academic grid gap-12 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-7">
-            <SectionHeading eyebrow="Institutional Profile" title="About Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)" />
-            {cms.welcomeBody.map((p, idx) => (
-              <p key={idx} className="text-base leading-relaxed text-charcoal-500">
-                {p}
-              </p>
-            ))}
-            <p className="text-base leading-relaxed text-charcoal-500">{cms.aboutSummary}</p>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="card-academic border-t-4 border-t-gold bg-ivory p-7">
-              <div className="flex items-center gap-2.5 text-navy">
-                <BookOpen className="h-5 w-5 text-gold-700" />
-                <h3 className="font-serif text-2xl font-semibold">Institutional History</h3>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-charcoal-500">
-                Established as a new-generation CBSE school inspired by the educational movement
-                initiated by Swami Vivekananda in 1897, the institution carries forward over a
-                century of Ramakrishna Mission commitment to character-building, scientific
-                temperament, and selfless civic service.
-              </p>
-              <p className="mt-3 text-xs font-medium text-gold-700">
-                {cms.contact.affiliationLabel}
->>>>>>> origin/main
               </p>
             </div>
 
@@ -174,7 +145,6 @@ export const AboutPage: React.FC = () => {
         </section>
       )}
 
-<<<<<<< HEAD
       {/* Our Inspiration */}
       {isSectionVisible('about', 'inspirations') && inspirations.length > 0 && (
         <section className="section-padding bg-ivory">
@@ -208,33 +178,6 @@ export const AboutPage: React.FC = () => {
                   </div>
                 </div>
               ))}
-=======
-          <div className="card-academic bg-navy p-8 text-white lg:col-span-5">
-            <Users className="h-7 w-7 text-gold" />
-            <h2 className="mt-4 font-serif text-2xl font-semibold">
-              School Management & Governance
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ivory/85">
-              Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) is administered by a dedicated Managing
-              Committee comprising monastic trustees, educationists, and parent representatives in
-              accordance with CBSE governance norms.
-            </p>
-            <div className="mt-6 space-y-3 border-t border-white/15 pt-5 text-sm">
-              <div>
-                <p className="font-heading text-xs uppercase tracking-wider text-gold">
-                  Governing Trust
-                </p>
-                <p className="mt-0.5 text-ivory/90">
-                  Ramakrishna Mission / School Managing Committee (Configurable via CMS)
-                </p>
-              </div>
-              <div>
-                <p className="font-heading text-xs uppercase tracking-wider text-gold">
-                  Administrative Office
-                </p>
-                <p className="mt-0.5 text-ivory/90">{cms.contact.officeHours}</p>
-              </div>
->>>>>>> origin/main
             </div>
           </div>
         </section>

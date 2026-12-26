@@ -1,4 +1,5 @@
-name: Next.js CI Build & Lint
+
+name: Next.js CI Build & Production Deploy
 
 on:
   push:
@@ -7,9 +8,19 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,4 +43,24 @@ jobs:
       - name: Production build
         run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000' }}
+          PRODUCTION_KEY: "true"
+          NEXT_PUBLIC_SITE_URL: "https://www.rkmvjp.in"
+
+      - name: Upload production artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+
+    environment:
+      name: production
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy production website
+        id: deployment
+        uses: actions/deploy-pages@v4

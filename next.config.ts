@@ -1,8 +1,18 @@
+
 import type { NextConfig } from 'next';
 
+const isGitHubPages = process.env.PRODUCTION_KEY === 'true';
+const repoName = 'gnanapeetham';
+
 const nextConfig: NextConfig = {
+  ...(isGitHubPages ? { output: 'export' as const } : {}),
+
+  basePath: isGitHubPages ? `/${repoName}` : '',
+
+  trailingSlash: true,
+
   images: {
-    unoptimized: false,
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
@@ -10,9 +20,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion'],
   },
+
   poweredByHeader: false,
 };
 

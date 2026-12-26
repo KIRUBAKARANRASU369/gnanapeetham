@@ -2,12 +2,12 @@
 import type { NextConfig } from 'next';
 
 const isGitHubPages = process.env.PRODUCTION_KEY === 'true';
-const repoName = 'gnanapeetham';
 
 const nextConfig: NextConfig = {
   ...(isGitHubPages ? { output: 'export' as const } : {}),
 
-  basePath: isGitHubPages ? `/${repoName}` : '',
+  // Custom domain: https://www.rkmvjp.in
+  basePath: '',
 
   trailingSlash: true,
 

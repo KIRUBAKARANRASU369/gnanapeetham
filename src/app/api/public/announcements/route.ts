@@ -1,7 +1,9 @@
+
 import { NextResponse } from 'next/server';
 import { getActiveAnnouncements, getWebsiteContent } from '@/lib/content';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
+export const revalidate = false;
 
 export async function GET() {
   try {

@@ -1,9 +1,14 @@
+
 import { NextResponse } from 'next/server';
 import { getWebsiteContent } from '@/lib/content';
+
+export const dynamic = 'force-static';
+export const revalidate = false;
 
 export async function GET() {
   try {
     const content = getWebsiteContent();
+
     return NextResponse.json(
       {
         success: true,

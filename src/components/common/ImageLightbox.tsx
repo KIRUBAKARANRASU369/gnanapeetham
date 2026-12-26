@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { GalleryPhoto } from '@/types';
@@ -50,16 +52,16 @@ export function ImageLightbox<T extends LightboxPhoto>({
       onClick={onClose}
     >
       <div
-        className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-xl bg-white shadow-2xl"
+        className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-gold/30 bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close image preview"
-          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-navy/85 text-white transition hover:bg-navy"
+          className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-navy-900/80 text-white transition-colors hover:bg-gold hover:text-navy-900"
         >
-          <X className="h-5 w-5" />
+          <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
         {photos.length > 1 && (
@@ -68,17 +70,17 @@ export function ImageLightbox<T extends LightboxPhoto>({
               type="button"
               onClick={() => onSelect(photos[(currentIdx - 1 + photos.length) % photos.length])}
               aria-label="Previous image"
-              className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-navy/75 text-white transition hover:bg-navy"
+              className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-navy-900/75 text-white transition-colors hover:bg-gold hover:text-navy-900"
             >
-              <ChevronLeft className="h-5 w-5" />
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => onSelect(photos[(currentIdx + 1) % photos.length])}
               aria-label="Next image"
-              className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-navy/75 text-white transition hover:bg-navy"
+              className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-navy-900/75 text-white transition-colors hover:bg-gold hover:text-navy-900"
             >
-              <ChevronRight className="h-5 w-5" />
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
           </>
         )}
@@ -88,8 +90,10 @@ export function ImageLightbox<T extends LightboxPhoto>({
             image={photo.imageUrl}
             fallbackAlt={photo.title}
             loading="eager"
-            containerClassName="mx-auto flex max-h-[70vh] w-full items-center justify-center bg-navy-900"
-            imgClassName="mx-auto max-h-[70vh] w-full object-contain"
+            mode="intrinsic"
+            sizes="(max-width: 1024px) 100vw, 896px"
+            containerClassName="mx-auto flex min-h-[300px] max-h-[70vh] w-full items-center justify-center bg-navy-900"
+            imgClassName="mx-auto max-h-[70vh] w-auto object-contain"
             placeholderClassName="h-[50vh] w-full bg-navy-900 text-gold/70"
           />
         </div>

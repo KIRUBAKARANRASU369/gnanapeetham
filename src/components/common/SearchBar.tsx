@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Search, X } from 'lucide-react';
 import { cn } from '@/utils/cn';
@@ -17,7 +19,10 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 }) => {
   return (
     <div className={cn('relative', className)}>
-      <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-400" />
+      <Search
+        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-400"
+        aria-hidden="true"
+      />
       <input
         type="text"
         role="searchbox"
@@ -33,9 +38,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           type="button"
           onClick={() => onChange('')}
           aria-label="Clear search"
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-charcoal-400 hover:text-navy"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-charcoal-400 transition-colors hover:text-navy"
         >
-          <X className="h-3.5 w-3.5" />
+          <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       )}
     </div>

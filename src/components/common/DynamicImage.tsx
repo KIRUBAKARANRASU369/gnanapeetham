@@ -1,5 +1,8 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+'use client';
+
+import React, { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { cn } from '@/utils/cn';
 import {
   isExternalHttpUrl,
@@ -20,6 +23,8 @@ interface DynamicImageProps {
   placeholderIconClassName?: string;
   overlayClassName?: string;
   loading?: 'lazy' | 'eager';
+  sizes?: string;
+  mode?: 'fill' | 'intrinsic';
   children?: React.ReactNode;
 }
 
@@ -32,14 +37,20 @@ export const DynamicImage: React.FC<DynamicImageProps> = ({
   placeholderIconClassName,
   overlayClassName,
   loading = 'lazy',
+  sizes = '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw',
+  mode = 'fill',
   children,
 }) => {
+  const [hasLoadError, setHasLoadError] = useState(false);
+
   const cfg = normalizeImageConfig(image, fallbackAlt);
   if (!cfg) return null;
 
-  const showActualImage = cfg.showing !== false && Boolean(cfg.src);
+  const resolvedSrc = resolveMediaUrl(cfg.src);
+  const showActualImage = cfg.showing !== false && Boolean(resolvedSrc) && !hasLoadError;
   const showOverlay = Boolean(cfg.isImageTag && cfg.imageTagText.trim());
   const canNavigate = Boolean(cfg.isClickable && isValidNavigableUrl(cfg.link));
+  const altText = cfg.alt || fallbackAlt || 'School image';
 
   const content = (
     <div
@@ -50,16 +61,36 @@ export const DynamicImage: React.FC<DynamicImageProps> = ({
       )}
     >
       {showActualImage ? (
-        <img
-          src={resolveMediaUrl(cfg.src)}
-          alt={cfg.alt || fallbackAlt}
-          loading={loading}
-          className={cn(
-            'h-full w-full object-cover',
-            imgClassName,
-            cfg.isBlur && 'blur-[3px] scale-[1.03]'
-          )}
-        />
+        mode === 'intrinsic' ? (
+          <Image
+            src={resolvedSrc}
+            alt={altText}
+            width={1200}
+            height={800}
+            sizes={sizes}
+            priority={loading === 'eager'}
+            onError={() => setHasLoadError(true)}
+            className={cn(
+              'h-auto max-h-[70vh] w-auto max-w-full object-contain',
+              imgClassName,
+              cfg.isBlur && 'blur-[3px] scale-[1.03]'
+            )}
+          />
+        ) : (
+          <Image
+            src={resolvedSrc}
+            alt={altText}
+            fill
+            sizes={sizes}
+            priority={loading === 'eager'}
+            onError={() => setHasLoadError(true)}
+            className={cn(
+              'object-cover',
+              imgClassName,
+              cfg.isBlur && 'blur-[3px] scale-[1.03]'
+            )}
+          />
+        )
       ) : (
         <ImagePlaceholder
           label={cfg.alt || fallbackAlt || 'Image placeholder'}
@@ -70,7 +101,7 @@ export const DynamicImage: React.FC<DynamicImageProps> = ({
 
       {showActualImage && cfg.isBlur && showOverlay && (
         <div
-          className="pointer-events-none absolute inset-0 z-10 bg-navy-900/25"
+          className="pointer-events-none absolute inset-0 z-10 bg-navy-900/20"
           aria-hidden="true"
         />
       )}
@@ -108,7 +139,7 @@ export const DynamicImage: React.FC<DynamicImageProps> = ({
 
   return (
     <Link
-      to={href}
+      href={href}
       aria-label={cfg.alt || fallbackAlt || 'Navigate'}
       className="block cursor-pointer"
     >

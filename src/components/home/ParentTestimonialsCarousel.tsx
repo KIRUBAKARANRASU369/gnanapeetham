@@ -1,8 +1,11 @@
+'use client';
+
 import React, { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { DynamicImage } from '@/components/common/DynamicImage';
+import { Reveal } from '@/components/common/Reveal';
 import type { TestimonialItem } from '@/types';
 import type { WebsiteTestimonialItem } from '@/types/websiteContent';
 import { normalizeImageConfig } from '@/utils/media';
@@ -37,8 +40,9 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
   title = 'What Parents Say',
   subtitle = 'Trusted by parents for a caring environment and meaningful learning.',
   emptyTitle = 'Verified Parent Reflections Coming Soon',
-  emptyDescription = 'In keeping with our commitment to authenticity, only verified testimonials submitted by enrolled families and approved via the School Administration CMS are published here.',
+  emptyDescription = 'Only verified testimonials submitted by enrolled families are published here.',
 }) => {
+  const prefersReducedMotion = useReducedMotion();
   const publishedTestimonials = testimonials.filter(
     (t) => t.isPublished && t.isVerified && t.isVisible !== false
   );
@@ -64,14 +68,14 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
   }, [count]);
 
   useEffect(() => {
-    if (count <= 1 || isPaused) return;
+    if (count <= 1 || isPaused || prefersReducedMotion) return;
     const timer = window.setInterval(goNext, 6500);
     return () => window.clearInterval(timer);
-  }, [count, isPaused, goNext]);
+  }, [count, isPaused, prefersReducedMotion, goNext]);
 
   return (
     <section className="section-padding bg-ivory">
-      <div className="container-academic">
+      <Reveal className="container-academic">
         <SectionHeading
           eyebrow={eyebrow}
           title={title}
@@ -88,7 +92,7 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
-            <div className="overflow-hidden rounded-3xl border border-gold/35 bg-white p-7 shadow-elevated sm:p-10 md:px-14 md:py-12">
+            <div className="overflow-hidden rounded-3xl border border-gold/30 bg-white p-7 shadow-elevated sm:p-10 md:px-14 md:py-12">
               <AnimatePresence mode="wait">
                 {(() => {
                   const current = publishedTestimonials[activeIndex] ?? publishedTestimonials[0];
@@ -100,13 +104,12 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
                   return (
                     <motion.div
                       key={current.id}
-                      initial={{ opacity: 0, x: 18 }}
+                      initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
                       animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -18 }}
-                      transition={{ duration: 0.28, ease: 'easeOut' }}
+                      exit={prefersReducedMotion ? undefined : { opacity: 0, x: -18 }}
+                      transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: 'easeOut' }}
                       className="flex flex-col items-center text-center"
                     >
-                      {/* Profile Photograph */}
                       <div className="relative mb-5">
                         {(() => {
                           const photoCfg = normalizeImageConfig(
@@ -123,9 +126,10 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
                             <DynamicImage
                               image={current.photoUrl}
                               fallbackAlt={current.authorName}
+                              sizes="96px"
                               containerClassName="h-24 w-24 rounded-full border-4 border-gold/50 shadow-md"
-                              imgClassName="h-full w-full object-cover object-top"
-                              placeholderClassName="rounded-full bg-navy/10 text-navy/60"
+                              imgClassName="object-cover object-top"
+                              placeholderClassName="rounded-full bg-navy/5 text-navy/40"
                               placeholderIconClassName="h-8 w-8"
                             />
                           ) : (
@@ -142,7 +146,6 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
                         </span>
                       </div>
 
-                      {/* Five-Star Rating */}
                       <div
                         className="mb-4 flex items-center gap-1"
                         aria-label={`${rating} out of 5 stars`}
@@ -150,6 +153,7 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
                         {[1, 2, 3, 4, 5].map((starIdx) => (
                           <Star
                             key={starIdx}
+                            aria-hidden="true"
                             className={`h-4 w-4 ${
                               starIdx <= rating
                                 ? 'fill-gold text-gold'
@@ -159,12 +163,10 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
                         ))}
                       </div>
 
-                      {/* Quote */}
                       <blockquote className="max-w-2xl font-serif text-lg italic leading-relaxed text-navy sm:text-xl">
                         “{current.content}”
                       </blockquote>
 
-                      {/* Parent Name & Grade */}
                       <div className="mt-6 border-t border-gold/25 pt-4">
                         <p className="font-serif text-lg font-semibold text-navy">
                           {current.authorName}
@@ -181,7 +183,6 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
               </AnimatePresence>
             </div>
 
-            {/* Previous / Next Navigation Arrows */}
             {count > 1 && (
               <>
                 <button
@@ -190,7 +191,7 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
                   aria-label="Previous testimonial"
                   className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold/40 bg-white text-navy shadow-card transition hover:border-gold hover:bg-navy hover:text-gold sm:-left-5 sm:h-11 sm:w-11"
                 >
-                  <ChevronLeft className="h-5 w-5" />
+                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -198,12 +199,11 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
                   aria-label="Next testimonial"
                   className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold/40 bg-white text-navy shadow-card transition hover:border-gold hover:bg-navy hover:text-gold sm:-right-5 sm:h-11 sm:w-11"
                 >
-                  <ChevronRight className="h-5 w-5" />
+                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
               </>
             )}
 
-            {/* Carousel Pagination Indicators */}
             {count > 1 && (
               <div
                 className="mt-6 flex items-center justify-center gap-2"
@@ -231,12 +231,12 @@ export const ParentTestimonialsCarousel: React.FC<ParentTestimonialsCarouselProp
           </div>
         ) : (
           <div className="card-academic mx-auto max-w-3xl border-dashed border-navy/20 bg-white p-8 text-center">
-            <Quote className="mx-auto h-7 w-7 text-gold" />
+            <Quote className="mx-auto h-7 w-7 text-gold" aria-hidden="true" />
             <h3 className="mt-3 font-serif text-xl font-semibold text-navy">{emptyTitle}</h3>
             <p className="mt-2 text-sm text-charcoal-500">{emptyDescription}</p>
           </div>
         )}
-      </div>
+      </Reveal>
     </section>
   );
 };

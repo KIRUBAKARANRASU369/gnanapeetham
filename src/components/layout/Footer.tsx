@@ -1,28 +1,24 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { SchoolEmblem } from '@/components/common/SchoolEmblem';
 import { DynamicSocialLinks } from '@/components/common/DynamicSocialLinks';
-import { useWebsiteContent } from '@/hooks/usePublicContent';
-import { usePageVisibility } from '@/hooks/usePageVisibility';
-import { websiteContentService } from '@/services/websiteContentService';
+import {
+  getBranding,
+  getContactDetails,
+  getFooterLinks,
+  getWebsiteContent,
+} from '@/lib/content';
 
 export const Footer: React.FC = () => {
-  const websiteContent = useWebsiteContent();
-  const { isMenuVisible } = usePageVisibility();
-
-  const branding = websiteContent.menu.home.branding;
-  const contact = websiteContent.menu.contact.contactDetails;
+  const content = getWebsiteContent();
+  const branding = getBranding();
+  const contact = getContactDetails();
   const socialLinks = branding.socialLinks;
   const hasVisibleSocials = Object.values(socialLinks).some((item) => item?.isVisible !== false);
 
-  const quickLinks = websiteContentService
-    .getFooterLinks('quick', websiteContent)
-    .filter((item) => isMenuVisible(item.key));
-
-  const communityLinks = websiteContentService
-    .getFooterLinks('community', websiteContent)
-    .filter((item) => isMenuVisible(item.key));
+  const quickLinks = getFooterLinks('quick', content);
+  const communityLinks = getFooterLinks('community', content);
 
   return (
     <footer className="border-t-4 border-gold bg-navy-900 text-ivory/85">
@@ -70,7 +66,7 @@ export const Footer: React.FC = () => {
             <ul className="mt-4 space-y-2.5 text-sm">
               {quickLinks.map((item) => (
                 <li key={item.key}>
-                  <Link to={item.path} className="hover:text-gold">
+                  <Link href={item.path} className="transition-colors hover:text-gold">
                     {item.footerLabel ?? item.title}
                   </Link>
                 </li>
@@ -86,7 +82,7 @@ export const Footer: React.FC = () => {
             <ul className="mt-4 space-y-2.5 text-sm">
               {communityLinks.map((item) => (
                 <li key={item.key}>
-                  <Link to={item.path} className="hover:text-gold">
+                  <Link href={item.path} className="transition-colors hover:text-gold">
                     {item.footerLabel ?? item.title}
                   </Link>
                 </li>
@@ -101,7 +97,7 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="mt-4 space-y-3 text-sm text-ivory/80">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                 <span>
                   {contact.addressLine1}
                   <br />
@@ -111,14 +107,14 @@ export const Footer: React.FC = () => {
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                 <span>
                   {contact.phonePrimary}
                   {contact.phoneAdmissions ? `, ${contact.phoneAdmissions}` : ''}
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                 <span className="break-all text-xs leading-relaxed">
                   Office Admin: {contact.emailGeneral}
                   <br />
@@ -126,24 +122,20 @@ export const Footer: React.FC = () => {
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span className="text-xs leading-relaxed">
-                  {contact.officeHours}
-                </span>
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                <span className="text-xs leading-relaxed">{contact.officeHours}</span>
               </li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-white/10 bg-navy-950/30 py-5">
+      <div className="border-t border-white/10 bg-navy-900/50 py-5">
         <div className="container-academic flex flex-col items-center justify-between gap-3 text-xs text-ivory/65 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {branding.copyrightText}
           </p>
-          <p className="font-heading tracking-wide text-gold-200">
-            {branding.motto}
-          </p>
+          <p className="font-heading tracking-wide text-gold-200">{branding.motto}</p>
         </div>
       </div>
     </footer>

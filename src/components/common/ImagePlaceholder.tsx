@@ -18,7 +18,7 @@ export const ImagePlaceholder: React.FC<ImagePlaceholderProps> = ({
       role="img"
       aria-label={label}
       className={cn(
-        'flex h-full w-full items-center justify-center bg-navy/5 text-navy/35',
+        'flex h-full w-full items-center justify-center bg-ivory text-navy/30',
         className
       )}
     >

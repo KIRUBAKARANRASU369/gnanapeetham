@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Calendar, ArrowRight, Pin } from 'lucide-react';
 import type { NewsItem } from '@/types';
@@ -26,12 +28,12 @@ export function NewsCard<T extends NewsCardItem>({
           <div className="flex items-center gap-2 text-xs text-charcoal-400">
             {item.isPinned && (
               <span className="inline-flex items-center gap-1 font-semibold text-gold-700">
-                <Pin className="h-3.5 w-3.5" />
+                <Pin className="h-3.5 w-3.5" aria-hidden="true" />
                 Pinned
               </span>
             )}
             <span className="inline-flex items-center gap-1">
-              <Calendar className="h-3.5 w-3.5" />
+              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
               {formatDate(item.publishedAt)}
             </span>
           </div>
@@ -49,7 +51,7 @@ export function NewsCard<T extends NewsCardItem>({
             className="inline-flex items-center gap-1.5 font-heading text-xs font-semibold uppercase tracking-wider text-navy transition-colors hover:text-gold-700"
           >
             Read Full Notice
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       )}

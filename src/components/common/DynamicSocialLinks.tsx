@@ -141,8 +141,8 @@ export const DynamicSocialLinks: React.FC<DynamicSocialLinksProps> = ({
 
         const baseClasses = cn(
           'inline-flex items-center justify-center rounded-full transition-all duration-200',
-          variant === 'compact' && 'h-6 w-6 text-ivory/75',
-          variant === 'compact' && canClick && 'hover:bg-white/10 hover:text-gold',
+          variant === 'compact' && 'h-6 w-6 text-black/80',
+          variant === 'compact' && canClick && 'hover:bg-black/10 hover:text-black',
           variant === 'dark' && 'h-9 w-9 border border-white/15 bg-white/5 text-ivory/85',
           variant === 'dark' && canClick && 'hover:border-gold hover:bg-gold hover:text-navy-900',
           variant === 'light' && 'h-9 w-9 border border-navy/15 bg-ivory text-navy',
@@ -170,7 +170,7 @@ export const DynamicSocialLinks: React.FC<DynamicSocialLinksProps> = ({
           <span
             key={platform.key}
             role="img"
-            aria-label={entry.label}
+            aria-label={`${entry.label} (link not yet configured)`}
             title={entry.label}
             className={baseClasses}
           >

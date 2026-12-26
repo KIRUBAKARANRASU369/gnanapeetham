@@ -1,61 +1,48 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Mail, Phone } from 'lucide-react';
-import { useWebsiteContent } from '@/hooks/usePublicContent';
-import { usePageVisibility } from '@/hooks/usePageVisibility';
+import { getBranding, getContactDetails } from '@/lib/content';
 import { DynamicSocialLinks } from '@/components/common/DynamicSocialLinks';
 
 export const UtilityBar: React.FC = () => {
-  const websiteContent = useWebsiteContent();
-  const { isMenuVisible } = usePageVisibility();
-
-  const contact = websiteContent.menu.contact.contactDetails;
-  const socialLinks = websiteContent.menu.home.branding.socialLinks;
-  const cta = websiteContent.menu.home.branding.utilityAdmissionCta;
+  const contact = getContactDetails();
+  const branding = getBranding();
+  const socialLinks = branding.socialLinks;
   const phone = contact.phonePrimary;
   const email = contact.emailGeneral;
   const showSocials = Object.values(socialLinks).some((item) => item?.isVisible !== false);
-  const showCta = cta?.isVisible !== false && isMenuVisible('admission');
 
   return (
-    <div className="border-b border-gold/20 bg-navy-900 text-ivory/90">
-      <div className="container-academic flex flex-wrap items-center justify-between gap-2 py-2 text-xs">
-        <div className="flex flex-wrap items-center gap-4">
+    <div data-utility-bar className="bg-[#ffdead] text-black">
+      <div className="flex w-full flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center gap-3">
           <a
-            href={`tel:${phone}`}
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+            href={`tel:${phone.replace(/\s+/g, '')}`}
+            className="inline-flex items-center gap-1.5 font-medium text-black transition-colors hover:text-navy"
           >
-            <Phone className="h-3.5 w-3.5 text-gold" />
+            <Phone className="h-3.5 w-3.5 text-black" aria-hidden="true" />
             <span>{phone}</span>
           </a>
+          <span className="hidden text-black/30 sm:inline" aria-hidden="true">
+            |
+          </span>
           <a
             href={`mailto:${email}`}
-            className="hidden items-center gap-1.5 transition-colors hover:text-gold sm:inline-flex"
+            className="hidden items-center gap-1.5 font-medium text-black transition-colors hover:text-navy sm:inline-flex"
           >
-            <Mail className="h-3.5 w-3.5 text-gold" />
+            <Mail className="h-3.5 w-3.5 text-black" aria-hidden="true" />
             <span>{email}</span>
           </a>
         </div>
 
-        <div className="flex items-center gap-4 font-heading text-[11px] font-medium uppercase tracking-wider">
-          {showSocials && (
+        {showSocials && (
+          <div className="flex items-center text-black">
             <DynamicSocialLinks
               links={socialLinks}
               variant="compact"
               className="hidden md:flex"
             />
-          )}
-          {showSocials && showCta && (
-            <span className="hidden text-white/25 md:inline" aria-hidden="true">
-              |
-            </span>
-          )}
-          {showCta && (
-            <Link to={cta.path} className="text-gold-200 transition-colors hover:text-white">
-              {cta.label}
-            </Link>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

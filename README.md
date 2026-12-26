@@ -1,20 +1,30 @@
-# Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) — Frontend Application
+# Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) — Public Website
 
-A complete, responsive, production-oriented React + TypeScript frontend application for **Ramakrishna Mission Vivekananda Jnanapeetham (CBSE)**, featuring a Classic Premium Academic public website, Website CMS, authentication flows, and role-based dashboards for Super Admin, School Admin, Principal, Teachers, Students, and Parents.
+Public-facing Next.js (App Router) school website migrated from React + Vite, powered by `src/data/website-content.json` as the single source of truth for institutional identity, navigation, page visibility, and content.
+
+> **Scope:** Public website only (no admin portal or management dashboard).
+
+---
 
 ## Technology Stack
 
-- **React 18 + Vite + TypeScript**
-- **Tailwind CSS** (Custom academic palette: Deep Navy `#142B49`, Royal Gold `#C5A15A`, Ivory White `#F8F5ED`, Forest Green `#263C32`, Charcoal `#343A40`)
-- **Typography**: Playfair Display, Montserrat, Inter
-- **React Router DOM v6** (Protected & role-based routing)
-- **Axios** (Centralized API client with JWT request & 401 session-expiration interceptors)
-- **TanStack Query** (Server-state caching, mutations, and invalidation)
-- **React Hook Form + Zod** (Schema-validated forms)
-- **Recharts** (Attendance, admissions funnel, and academic performance visualizations)
-- **Framer Motion** & **Lucide React**
+- **Framework:** Next.js 15 (`next` ^15.5.31, App Router)
+- **UI & Language:** React 18, TypeScript 5
+- **Styling:** Tailwind CSS 3 (`#142B49` Deep Navy, `#C5A15A` Royal Gold, `#F8F5ED` Ivory, `#263C32` Forest Green)
+- **Typography:** `Playfair Display`, `Montserrat`, `Inter` via `next/font/google`
+- **Forms & Validation:** React Hook Form + Zod + `@hookform/resolvers`
+- **Animations & Icons:** Framer Motion (`prefers-reduced-motion` aware) + Lucide React
 
-## Getting Started
+---
+
+## Prerequisites
+
+- **Node.js:** v20 or later (verified on Node v24.4.0)
+- **npm:** v10 or later
+
+---
+
+## Getting Started (Local Setup)
 
 ### 1. Install Dependencies
 
@@ -24,15 +34,17 @@ npm install
 
 ### 2. Configure Environment Variables
 
-Copy `.env.example` to `.env` and set your backend API URL:
+Copy `.env.example` to `.env` (or create `.env.local`):
 
-```env
-VITE_API_BASE_URL=http://localhost:8000/api/v1
-VITE_ENABLE_MOCK_API=false
+```bash
+cp .env.example .env
 ```
 
-- Set `VITE_ENABLE_MOCK_API=true` during local frontend development when the Python FastAPI backend is not yet running.
-- Set `VITE_ENABLE_MOCK_API=false` in staging/production so all requests go directly to your FastAPI server at `VITE_API_BASE_URL`.
+Available variables in `.env.example`:
+- `NEXT_PUBLIC_SITE_URL` — Canonical site URL (default `http://localhost:3000`).
+- `NEXT_PUBLIC_BASE_PATH` — Optional subpath prefix if hosted under a subdirectory (leave empty for root).
+- `ENQUIRY_WEBHOOK_URL` — Optional external webhook URL for persisting Admissions and Contact form enquiries. When unset, form submissions run in validated ephemeral mode without permanent storage.
+- `ENQUIRY_WEBHOOK_SECRET` — Optional shared secret sent in the `X-Webhook-Secret` request header when forwarding to `ENQUIRY_WEBHOOK_URL`.
 
 ### 3. Run Development Server
 
@@ -40,40 +52,50 @@ VITE_ENABLE_MOCK_API=false
 npm run dev
 ```
 
-### 4. Type-Check and Production Build
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### 4. Production Build & Start
 
 ```bash
+npm run typecheck
+npm run lint
 npm run build
+npm run start
 ```
 
-## Project Structure
+- `npm run start` launches the production server on [http://localhost:3000](http://localhost:3000).
+- To run on a custom port: `npx next start -p 3001`.
 
-```text
-src/
-  assets/          # Institutional campus & facility photography
-  components/
-    common/        # DataTable, Pagination, SearchBar, ImageLightbox, VideoPlayer, NotificationPanel, ErrorBoundary
-    dashboard/     # StatCard and analytics widgets
-    forms/         # AdmissionForm, ContactForm, LoginForm (React Hook Form + Zod)
-    layout/        # UtilityBar, Header, Navigation, Footer, HeroBanner, Sidebar
-  contexts/        # AuthContext (JWT session state & expiration handling)
-  hooks/           # TanStack Query hooks (usePublicContent, usePortalData)
-  layouts/         # PublicLayout, DashboardLayout
-  pages/
-    public/        # Home, About, Academics, Admissions, Facilities, Campus Life, Gallery, News & Events, Contact
-    auth/          # Login, Forgot Password, Reset Password, Unauthorized
-    admin/         # Admin Overview, People, Academics, Operations, Website CMS
-    principal/     # Principal Executive Dashboard
-    teacher/       # Teacher Portal (Classes, Attendance Entry, Homework, Marks, Timetable, Leave)
-    student/       # Student Portal (Timetable, Attendance, Homework, Results, Resources, Events)
-    parent/        # Parent Portal (Linked Child Selector, Attendance, Results, Homework, Fees, Communication)
-  routes/          # AppRouter & ProtectedRoute
-  services/        # Centralized Axios client, authService, publicService, cmsService, portalService
-  styles/          # Tailwind CSS & Classic Academic design tokens
-  types/           # TypeScript domain models
-  utils/           # Formatters, RBAC helpers, className utility
-```
+---
 
-## Role-Based Security Note
+## Common Startup Troubleshooting
 
-Frontend route guards (`ProtectedRoute`) improve navigation UX by gating UI routes by role (`SUPER_ADMIN`, `SCHOOL_ADMIN`, `PRINCIPAL`, `TEACHER`, `STUDENT`, `PARENT`, `GUEST`). All authorization checks, parent-child data scoping, and mutations must be enforced independently by the Python FastAPI backend.
+- **Port 3000 already in use:** Run `npm run dev -- -p 3001` or stop the conflicting Node process.
+- **TypeScript stale cache:** Delete `.next/` and run `npx next typegen && npm run typecheck`.
+- **Invalid JSON edits:** Validate `src/data/website-content.json` before building; syntax errors in JSON will fail `npm run build`.
+
+---
+
+## Deployment Overview
+
+Because this project uses Next.js Server Components and API Route Handlers (`src/app/api/public/...`), deploy to a Node.js / Next.js compatible host such as **Vercel**, **Render**, **Railway**, or a Node.js server running `npm run build && npm run start`. Static-only hosting such as GitHub Pages cannot execute Next.js API Route Handlers.
+
+---
+
+## Detailed Documentation (`docs/`)
+
+- [Project Architecture](docs/PROJECT_ARCHITECTURE.md)
+- [Project Structure](docs/PROJECT_STRUCTURE.md)
+- [Website Content Guide (`website-content.json`)](docs/WEBSITE_CONTENT_GUIDE.md)
+- [Pages and Routes](docs/PAGES_AND_ROUTES.md)
+- [Component Reference](docs/COMPONENT_REFERENCE.md)
+- [Buttons and Interactions Inventory](docs/BUTTONS_AND_INTERACTIONS.md)
+- [Features and Workflows](docs/FEATURES_AND_WORKFLOWS.md)
+- [Image Configuration Guide](docs/IMAGE_CONFIGURATION_GUIDE.md)
+- [API Reference](docs/API_REFERENCE.md)
+- [Forms and Validation](docs/FORMS_AND_VALIDATION.md)
+- [Design System](docs/DESIGN_SYSTEM.md)
+- [Deployment Guide](docs/DEPLOYMENT_GUIDE.md)
+- [Developer Guide](docs/DEVELOPER_GUIDE.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Changelog](docs/CHANGELOG.md)

@@ -1,7 +1,21 @@
+# Dependencies
 node_modules/
+
+# Next.js build outputs
+.next/
+out/
+
+# Legacy static build dir
 dist/
+
+# Environment variables
 .env
 .env.*
 !.env.example
+
+# TypeScript / OS caches
 *.tsbuildinfo
+next-env.d.ts
 .DS_Store
+
+.agent/

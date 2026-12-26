@@ -1,17 +1,19 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import Link from 'next/link';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { DynamicImage } from '@/components/common/DynamicImage';
-import { useWebsiteContent } from '@/hooks/usePublicContent';
+import { Reveal } from '@/components/common/Reveal';
 import { renderCmsIcon } from '@/utils/iconMap';
 import type { AcademicMenuConfig } from '@/types/websiteContent';
 
 interface AcademicProgramsSectionProps {
-  config?: AcademicMenuConfig['programs'];
-  ctaLabel?: string;
-  ctaPath?: string;
+  config: AcademicMenuConfig['programs'];
+  ctaLabel: string;
+  ctaPath: string;
 }
 
 export const AcademicProgramsSection: React.FC<AcademicProgramsSectionProps> = ({
@@ -19,12 +21,8 @@ export const AcademicProgramsSection: React.FC<AcademicProgramsSectionProps> = (
   ctaLabel,
   ctaPath,
 }) => {
-  const websiteContent = useWebsiteContent();
-  const sectionConfig = config ?? websiteContent.menu.academic.programs;
-  const resolvedCtaLabel = ctaLabel ?? websiteContent.menu.home.academicPrograms.ctaLabel;
-  const resolvedCtaPath = ctaPath ?? websiteContent.menu.home.academicPrograms.ctaPath;
-
-  const programs = (sectionConfig?.items ?? []).filter((p) => p.isVisible !== false);
+  const prefersReducedMotion = useReducedMotion();
+  const programs = (config?.items ?? []).filter((p) => p.isVisible !== false);
   const [activeTabId, setActiveTabId] = useState<string>(programs[0]?.id ?? 'early-years');
 
   useEffect(() => {
@@ -33,22 +31,22 @@ export const AcademicProgramsSection: React.FC<AcademicProgramsSectionProps> = (
     }
   }, [programs, activeTabId]);
 
-  if (!sectionConfig || sectionConfig.isVisible === false || programs.length === 0) {
+  if (!config || config.isVisible === false || programs.length === 0) {
     return null;
   }
 
   const activeProgram = programs.find((p) => p.id === activeTabId) ?? programs[0];
   const visiblePhotos = (activeProgram.photos ?? []).filter(
-    (photo) => (photo as { isVisible?: boolean }).isVisible !== false
+    (photo) => photo.isVisible !== false
   );
 
   return (
     <section className="section-padding bg-ivory">
-      <div className="container-academic">
+      <Reveal className="container-academic">
         <SectionHeading
-          eyebrow={sectionConfig.eyebrow}
-          title={sectionConfig.title}
-          subtitle={sectionConfig.subtitle}
+          eyebrow={config.eyebrow}
+          title={config.title}
+          subtitle={config.subtitle}
           align="center"
         />
 
@@ -88,10 +86,10 @@ export const AcademicProgramsSection: React.FC<AcademicProgramsSectionProps> = (
             role="tabpanel"
             id={`panel-${activeProgram.id}`}
             aria-labelledby={`tab-${activeProgram.id}`}
-            initial={{ opacity: 0, y: 10 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: 'easeOut' }}
             className="rounded-3xl border border-gold/30 bg-white p-6 shadow-elevated sm:p-8 lg:p-10"
           >
             {(() => {
@@ -159,18 +157,21 @@ export const AcademicProgramsSection: React.FC<AcademicProgramsSectionProps> = (
                     <ul className="mt-3 space-y-2 text-sm text-navy">
                       {activeProgram.activities.map((activity, idx) => (
                         <li key={`${activity}-${idx}`} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-forest"
+                            aria-hidden="true"
+                          />
                           <span>{activity}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                   <Link
-                    to={resolvedCtaPath}
+                    href={ctaPath}
                     className="mt-4 inline-flex items-center gap-1.5 font-heading text-xs font-semibold uppercase tracking-wider text-navy transition-colors hover:text-gold-700"
                   >
-                    {resolvedCtaLabel}
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    {ctaLabel}
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               );
@@ -193,13 +194,11 @@ export const AcademicProgramsSection: React.FC<AcademicProgramsSectionProps> = (
                     hasSinglePhoto ? 'items-stretch' : 'items-start'
                   }`}
                 >
-                  {/* Left: Description, Age Group, Learning Features */}
                   <div className="space-y-6 lg:col-span-7">
                     {headerBlock}
                     {featuresBlock}
                   </div>
 
-                  {/* Right: Photographs & Learning Activities */}
                   <div className="flex flex-col space-y-5 lg:col-span-5">
                     <div
                       className={`grid gap-4 ${
@@ -214,12 +213,9 @@ export const AcademicProgramsSection: React.FC<AcademicProgramsSectionProps> = (
                           <DynamicImage
                             image={photo}
                             fallbackAlt={photo.alt || photo.caption}
+                            sizes={hasSinglePhoto ? '(max-width: 1024px) 100vw, 600px' : '(max-width: 640px) 100vw, 600px'}
                             containerClassName={`w-full ${
-                              hasSinglePhoto
-                                ? 'h-64 sm:h-72'
-                                : index === 0
-                                  ? 'h-56 sm:h-60'
-                                  : 'h-44'
+                              hasSinglePhoto ? 'aspect-video' : 'aspect-[3/2]'
                             }`}
                             imgClassName="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                             loading="lazy"
@@ -238,7 +234,7 @@ export const AcademicProgramsSection: React.FC<AcademicProgramsSectionProps> = (
             })()}
           </motion.div>
         </AnimatePresence>
-      </div>
+      </Reveal>
     </section>
   );
 };

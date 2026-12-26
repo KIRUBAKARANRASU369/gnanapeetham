@@ -49,6 +49,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           'mt-4 h-0.5 w-16 bg-gold',
           align === 'center' && 'mx-auto'
         )}
+        aria-hidden="true"
       />
       {subtitle && (
         <p

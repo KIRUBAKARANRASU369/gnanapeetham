@@ -1,5 +1,4 @@
 import React from 'react';
-import schoolLogo from '@/assets/school-logo.png';
 import type { ImageConfig } from '@/types/websiteContent';
 import { cn } from '@/utils/cn';
 import { normalizeImageConfig } from '@/utils/media';
@@ -20,9 +19,9 @@ export const SchoolEmblem: React.FC<SchoolEmblemProps> = ({
   alt,
   allowLink = true,
 }) => {
-  const defaultAlt = alt || 'Ramakrishna Mission Vivekananda Jnanapeetham (CBSE) Emblem';
+  const defaultAlt = alt || 'School Emblem';
   const normalized = normalizeImageConfig(src, defaultAlt) ?? {
-    src: schoolLogo,
+    src: '/school-logo.png',
     alt: defaultAlt,
     showing: true,
     isBlur: false,
@@ -34,7 +33,7 @@ export const SchoolEmblem: React.FC<SchoolEmblemProps> = ({
   };
   const effectiveImage: ImageConfig = {
     ...normalized,
-    src: normalized.src || schoolLogo,
+    src: normalized.src || '/school-logo.png',
     isClickable: allowLink ? normalized.isClickable : false,
   };
 
@@ -42,14 +41,16 @@ export const SchoolEmblem: React.FC<SchoolEmblemProps> = ({
     <DynamicImage
       image={effectiveImage}
       fallbackAlt={defaultAlt}
+      loading="eager"
+      sizes="64px"
       containerClassName={cn(
         'h-12 w-12 shrink-0',
-        onDark && 'rounded-full bg-white p-0.5 shadow-sm ring-1 ring-gold/40',
+        onDark && 'rounded-full bg-white/95 p-0.5 shadow-sm ring-1 ring-gold/40',
         className
       )}
-      imgClassName="h-full w-full object-contain"
+      imgClassName="object-contain"
       placeholderClassName={cn(
-        onDark ? 'rounded-full bg-white/90 text-navy/60' : 'rounded-lg bg-navy/5 text-navy/50'
+        onDark ? 'rounded-full bg-white/90 text-navy/40' : 'rounded-lg bg-ivory text-navy/35'
       )}
       placeholderIconClassName="h-5 w-5"
     />

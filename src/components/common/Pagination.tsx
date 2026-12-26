@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import {
   ChevronLeft,
@@ -75,7 +77,7 @@ export const Pagination: React.FC<PaginationProps> = ({
       : null;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-navy/10 pt-3">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-navy/10 pt-4">
       <div className="flex flex-wrap items-center gap-3 text-xs text-charcoal-500">
         {startItem !== null && endItem !== null && typeof totalItems === 'number' ? (
           <p>
@@ -118,21 +120,21 @@ export const Pagination: React.FC<PaginationProps> = ({
           type="button"
           disabled={safePage <= 1}
           onClick={() => onPageChange(1)}
-          className="inline-flex h-8 w-8 items-center justify-center rounded border border-navy/20 bg-white text-navy transition hover:bg-navy/5 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-navy/15 bg-white text-navy transition-colors hover:border-gold hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="First page"
           title="First page"
         >
-          <ChevronsLeft className="h-3.5 w-3.5" />
+          <ChevronsLeft className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
         <button
           type="button"
           disabled={safePage <= 1}
           onClick={() => onPageChange(safePage - 1)}
-          className="inline-flex h-8 w-8 items-center justify-center rounded border border-navy/20 bg-white text-navy transition hover:bg-navy/5 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-navy/15 bg-white text-navy transition-colors hover:border-gold hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="Previous page"
           title="Previous page"
         >
-          <ChevronLeft className="h-3.5 w-3.5" />
+          <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
 
         {pages.map((p) =>
@@ -151,10 +153,10 @@ export const Pagination: React.FC<PaginationProps> = ({
               onClick={() => onPageChange(p)}
               aria-current={p === safePage ? 'page' : undefined}
               className={cn(
-                'inline-flex h-8 min-w-[2rem] items-center justify-center rounded px-2 font-heading text-xs font-semibold transition',
+                'inline-flex h-8 min-w-[2rem] items-center justify-center rounded-md px-2 text-xs font-semibold transition-colors',
                 p === safePage
                   ? 'bg-navy text-white'
-                  : 'border border-navy/20 bg-white text-navy hover:bg-navy/5'
+                  : 'border border-navy/15 bg-white text-navy hover:border-gold hover:bg-ivory'
               )}
             >
               {p}
@@ -166,25 +168,23 @@ export const Pagination: React.FC<PaginationProps> = ({
           type="button"
           disabled={safePage >= totalPages}
           onClick={() => onPageChange(safePage + 1)}
-          className="inline-flex h-8 w-8 items-center justify-center rounded border border-navy/20 bg-white text-navy transition hover:bg-navy/5 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-navy/15 bg-white text-navy transition-colors hover:border-gold hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="Next page"
           title="Next page"
         >
-          <ChevronRight className="h-3.5 w-3.5" />
+          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
         <button
           type="button"
           disabled={safePage >= totalPages}
           onClick={() => onPageChange(totalPages)}
-          className="inline-flex h-8 w-8 items-center justify-center rounded border border-navy/20 bg-white text-navy transition hover:bg-navy/5 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-navy/15 bg-white text-navy transition-colors hover:border-gold hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="Last page"
           title="Last page"
         >
-          <ChevronsRight className="h-3.5 w-3.5" />
+          <ChevronsRight className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       </div>
     </div>
   );
 };
-
-export { Pagination as TablePagination };

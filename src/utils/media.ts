@@ -2,8 +2,7 @@ import type { ImageConfig } from '@/types/websiteContent';
 
 /**
  * Resolves a media URL stored in JSON or uploaded as a data URL so it works
- * identically in Vite dev (`/`), production sub-path builds (`/gnanapeetham/`),
- * and future FastAPI backend responses.
+ * cleanly in Next.js (`public/` paths and external HTTPS URLs).
  */
 export function resolveMediaUrl(url?: string | null): string {
   if (!url) return '';
@@ -20,18 +19,17 @@ export function resolveMediaUrl(url?: string | null): string {
     return trimmed;
   }
 
-  const baseUrl = import.meta.env.BASE_URL || '/';
-  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+  const normalizedBase = basePath.endsWith('/') ? basePath.slice(0, -1) : basePath;
 
   if (trimmed.startsWith('/')) {
-    // Avoid double-prefixing if already prefixed with base
-    if (normalizedBase !== '/' && trimmed.startsWith(normalizedBase)) {
-      return trimmed;
+    if (normalizedBase && !trimmed.startsWith(`${normalizedBase}/`)) {
+      return `${normalizedBase}${trimmed}`;
     }
-    return `${normalizedBase}${trimmed.slice(1)}`;
+    return trimmed;
   }
 
-  return `${normalizedBase}${trimmed}`;
+  return normalizedBase ? `${normalizedBase}/${trimmed}` : `/${trimmed}`;
 }
 
 /**
@@ -101,13 +99,4 @@ export function getImageSrc(input?: string | Partial<ImageConfig> | null): strin
   if (!input) return '';
   if (typeof input === 'string') return input;
   return input.src ?? '';
-}
-
-export function readFileAsDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(new Error('Failed to read selected file'));
-    reader.readAsDataURL(file);
-  });
 }

@@ -1,3 +1,5 @@
+'use client';
+
 import React, {
   useCallback,
   useEffect,
@@ -591,7 +593,7 @@ export function CustomDropdown<T extends string = string>({
                   return (
                     <React.Fragment key={`${opt.value}-${idx}`}>
                       {showGroup && (
-                        <div className="px-3.5 pb-1 pt-2 font-heading text-[10px] font-semibold uppercase tracking-wider text-charcoal-400">
+                        <div className="px-3.5 pb-1 pt-2 font-heading text-[10px] font-bold uppercase tracking-wider text-charcoal-400">
                           {opt.group}
                         </div>
                       )}
@@ -613,7 +615,7 @@ export function CustomDropdown<T extends string = string>({
                           opt.disabled && 'cursor-not-allowed opacity-45',
                           !opt.disabled && isSelected && 'bg-gold-50 font-semibold text-navy',
                           !opt.disabled && !isSelected && isHighlighted && 'bg-ivory text-navy',
-                          !opt.disabled && !isSelected && !isHighlighted && 'text-charcoal hover:bg-ivory'
+                          !opt.disabled && !isSelected && !isHighlighted && 'text-charcoal hover:bg-ivory/70'
                         )}
                       >
                         <span className="flex min-w-0 flex-1 items-center gap-2.5">
@@ -621,7 +623,7 @@ export function CustomDropdown<T extends string = string>({
                             <span
                               className={cn(
                                 'shrink-0',
-                                isSelected ? 'text-gold-700' : 'text-navy/65'
+                                isSelected ? 'text-gold-700' : 'text-charcoal-400'
                               )}
                             >
                               {opt.icon}
@@ -926,7 +928,7 @@ export function MultiSelectDropdown<T extends string = string>({
 
         <span className="flex shrink-0 items-center gap-1.5">
           {selectedOptions.length > 0 && (
-            <span className="rounded-full bg-navy-50 px-1.5 py-0.5 font-heading text-[10px] font-semibold text-navy">
+            <span className="rounded-full bg-navy-50 px-1.5 py-0.5 font-heading text-[10px] font-bold text-navy">
               {selectedOptions.length}
             </span>
           )}
@@ -1011,7 +1013,7 @@ export function MultiSelectDropdown<T extends string = string>({
                   <button
                     type="button"
                     onClick={() => onChange([])}
-                    className="font-heading font-medium text-charcoal-400 hover:text-red-600"
+                    className="font-medium text-charcoal-400 hover:text-red-600"
                   >
                     Clear ({value.length})
                   </button>
@@ -1052,9 +1054,9 @@ export function MultiSelectDropdown<T extends string = string>({
                         'flex w-full items-center justify-between gap-2.5 px-3.5 py-2 text-left transition-colors',
                         size === 'md' ? 'text-sm' : 'text-xs',
                         opt.disabled && 'cursor-not-allowed opacity-45',
-                        !opt.disabled && isSelected && 'bg-gold-50/70 font-medium text-navy',
+                        !opt.disabled && isSelected && 'bg-gold-50 font-medium text-navy',
                         !opt.disabled && !isSelected && isHighlighted && 'bg-ivory text-navy',
-                        !opt.disabled && !isSelected && !isHighlighted && 'text-charcoal hover:bg-ivory'
+                        !opt.disabled && !isSelected && !isHighlighted && 'text-charcoal hover:bg-ivory/70'
                       )}
                     >
                       <span className="flex min-w-0 flex-1 items-center gap-2.5">
@@ -1064,7 +1066,7 @@ export function MultiSelectDropdown<T extends string = string>({
                             'flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors',
                             isSelected
                               ? 'border-navy bg-navy text-white'
-                              : 'border-navy/30 bg-white'
+                              : 'border-navy/25 bg-white'
                           )}
                         >
                           {isSelected && <Check className="h-3 w-3" />}
@@ -1250,7 +1252,7 @@ export const ActionDropdown: React.FC<ActionDropdownProps> = ({
             toggle();
           }}
           className={cn(
-            'inline-flex items-center justify-center gap-1.5 rounded-md border border-navy/20 bg-white font-heading font-semibold text-navy transition-all duration-150 hover:border-gold hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/30 disabled:cursor-not-allowed disabled:opacity-50',
+            'inline-flex items-center justify-center gap-1.5 rounded-md border border-navy/15 bg-white font-heading font-semibold text-navy transition-all duration-150 hover:border-gold hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/30 disabled:cursor-not-allowed disabled:opacity-50',
             size === 'xs' && 'px-2.5 py-1 text-xs',
             size === 'sm' && 'px-3 py-1.5 text-xs',
             size === 'md' && 'px-4 py-2 text-xs',
@@ -1306,17 +1308,17 @@ export const ActionDropdown: React.FC<ActionDropdownProps> = ({
                     item.onClick();
                   }}
                   className={cn(
-                    'flex w-full items-center gap-2.5 px-3.5 py-2 text-left font-heading text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45',
+                    'flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45',
                     item.variant === 'danger'
                       ? 'text-red-700 hover:bg-red-50 focus:bg-red-50'
-                      : 'text-navy hover:bg-ivory focus:bg-ivory'
+                      : 'text-charcoal hover:bg-ivory focus:bg-ivory'
                   )}
                 >
                   {item.icon && (
                     <span
                       className={cn(
                         'shrink-0',
-                        item.variant === 'danger' ? 'text-red-600' : 'text-gold-700'
+                        item.variant === 'danger' ? 'text-red-600' : 'text-navy'
                       )}
                     >
                       {item.icon}
@@ -1325,7 +1327,7 @@ export const ActionDropdown: React.FC<ActionDropdownProps> = ({
                   <span className="min-w-0 flex-1">
                     <span className="block truncate">{item.label}</span>
                     {item.description && (
-                      <span className="block truncate font-sans text-[11px] font-normal text-charcoal-400">
+                      <span className="block truncate text-[11px] font-normal text-charcoal-400">
                         {item.description}
                       </span>
                     )}

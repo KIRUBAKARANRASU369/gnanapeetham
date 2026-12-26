@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Calendar, Clock, MapPin, ArrowRight } from 'lucide-react';
 import type { EventItem } from '@/types';
@@ -29,11 +31,14 @@ export function EventCard<T extends EventCardItem>({
         <DynamicImage
           image={event.imageUrl}
           fallbackAlt={event.title}
-          containerClassName="h-48 w-full bg-navy/5"
+          sizes="(max-width: 768px) 100vw, 420px"
+          containerClassName="aspect-[4/3] w-full bg-navy/5"
           imgClassName="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
           loading="lazy"
         >
-          <span className="badge-gold absolute left-4 top-4 z-10 shadow-sm">{event.category}</span>
+          <span className="badge-gold absolute left-4 top-4 z-10 shadow-sm">
+            {event.category}
+          </span>
         </DynamicImage>
       )}
       <div className="flex flex-1 flex-col p-6">
@@ -46,15 +51,15 @@ export function EventCard<T extends EventCardItem>({
         </p>
         <div className="mt-4 space-y-1.5 border-t border-navy/10 pt-4 text-xs text-charcoal-500">
           <div className="flex items-center gap-2">
-            <Calendar className="h-3.5 w-3.5 text-gold-700" />
+            <Calendar className="h-3.5 w-3.5 text-gold-700" aria-hidden="true" />
             <span>{formatDate(event.date)}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Clock className="h-3.5 w-3.5 text-gold-700" />
+            <Clock className="h-3.5 w-3.5 text-gold-700" aria-hidden="true" />
             <span>{event.time}</span>
           </div>
           <div className="flex items-center gap-2">
-            <MapPin className="h-3.5 w-3.5 text-gold-700" />
+            <MapPin className="h-3.5 w-3.5 text-gold-700" aria-hidden="true" />
             <span>{event.venue}</span>
           </div>
         </div>
@@ -65,7 +70,7 @@ export function EventCard<T extends EventCardItem>({
             className="mt-4 inline-flex items-center gap-1.5 font-heading text-xs font-semibold uppercase tracking-wider text-navy transition-colors hover:text-gold-700"
           >
             Event Details
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         )}
       </div>

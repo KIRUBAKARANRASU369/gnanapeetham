@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Expand } from 'lucide-react';
 import type { GalleryPhoto } from '@/types';
@@ -34,14 +36,15 @@ export function GalleryGrid<T extends GalleryPhotoEntry>({
           <DynamicImage
             image={photo.imageUrl}
             fallbackAlt={photo.title}
-            containerClassName="h-64 w-full bg-navy/5"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
+            containerClassName="aspect-[4/3] w-full bg-navy/5"
             imgClassName="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
           >
             <div className="pointer-events-none absolute inset-0 bg-navy/0 transition-colors duration-300 group-hover:bg-navy/35" />
             {!imageHandlesClick && (
               <span className="pointer-events-none absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-navy opacity-0 shadow transition-opacity duration-300 group-hover:opacity-100">
-                <Expand className="h-4 w-4" />
+                <Expand className="h-4 w-4" aria-hidden="true" />
               </span>
             )}
           </DynamicImage>
@@ -71,7 +74,7 @@ export function GalleryGrid<T extends GalleryPhotoEntry>({
                   aria-label={`Preview ${photo.title}`}
                   className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-navy opacity-0 shadow transition-opacity duration-300 group-hover:opacity-100"
                 >
-                  <Expand className="h-4 w-4" />
+                  <Expand className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
               <button
